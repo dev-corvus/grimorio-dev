@@ -10,7 +10,11 @@
 </div>
 
 <div align="center">
-  <a href="https://serasaexperian.com.br"><img src="./assets/images/transforme-se-logo.png" alt="Transforme-se" height="26" valign="middle" /></a>&nbsp;&nbsp;<a href="https://proa.org.br"><img src="./assets/images/icons/proa-logo.png" alt="Instituto PROA" height="24" valign="middle" /></a>&nbsp;&nbsp;<a href="https://serasaexperian.com.br"><img src="./assets/images/icons/serasa-logo.png" alt="Serasa Experian" height="28" valign="middle" /></a>
+  <br>
+  <img src="./assets/images/icons/transforme-se-logo.png" alt="Transforme-se" height="50" valign="middle">
+  <br>
+  <br>
+  <a href="https://proa.org.br"><img src="./assets/images/icons/proa-logo.png" alt="Instituto PROA" height="24" valign="middle" /></a>&nbsp;&nbsp;<a href="https://serasaexperian.com.br"><img src="assets/images/icons/serasa-logo.png" alt="Serasa Experian" height="24" valign="middle" /></a>
 </div>
 
 
