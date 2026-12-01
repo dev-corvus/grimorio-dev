@@ -36,7 +36,7 @@
 
             <h2>Junte-se a nós gratuitamente!</h2>
 
-            <form action="quiz.html">
+            <form id="auth-form">
                 <div class="input-group">
                     <label for="username">Nome de Usuário:</label>
                     <input type="text" id="username" name="username" maxlength="16" required>
@@ -54,7 +54,9 @@
                     <span class="helper">8+ caracteres</span>
                 </div>
 
-                <button type="submit" class="btn-cadastrar">Cadastre-se</button>
+                <button id="submit-btn" type="submit" class="btn-cadastrar">Cadastre-se</button>
+                <button id="toggle-mode-btn" class="btn-cadastrar" type="button">Já tem conta? Entrar</button>
+                <p id="auth-message" role="status" aria-live="polite"></p>
             </form>
 
             <div class="login-redirect">
@@ -187,4 +189,5 @@
         </footer>
     </div>
 </body>
+<script type="module" src="backend/auth.js"></script>
 </html>
