@@ -1,35 +1,7 @@
-<<<<<<< Updated upstream
-* {
-    margin: 0;
-    padding: 0;
-    text-decoration: none;
-    list-style: none;
-}
-=======
 /* Grimório Dev - estilos compartilhados e específicos das páginas.
    O cabeçalho e a navegação compartilhados ficam no nav.css. */
->>>>>>> Stashed changes
 
 :root {
-<<<<<<< Updated upstream
-    /* -------------------------------- COLOURS -------------------------------- */
-  --color-pale-sky: #C9E0EB;
-  --color-dusty-denim: #7392B5;
-  --color-deep-lilac: #8350C4;
-  --color-midnight-violet: #402B47;
-
-  /* shadow, gradient */
-  --color-shadow-grey: #262423;
-  --color-gradient-purple: linear-gradient(to right, #4A0083, #7967CD);
-
-  /* aditionals colours */
-  --color-dark-bg: #161A1E;
-  --color-light-bg: #DEECEF;
-  
-  /* secondary colours */
-  --color-purple-primary: #4A0083;
-  --color-purple-secondary: #7967CD;
-=======
     --pale-sky: #C9E0EB;
     --dusty-denim: #7392B5;
     --deep-lilac: #8350C4;
@@ -142,10 +114,18 @@ input {
 /* formulário */
 form {
     width: 100%;
+
     max-width: 460px;
+    
     margin: 20px auto;
-    display: flex;
+
+    /* display: flex;
     flex-direction: column;
+     */
+
+    display: grid;
+    grid-template-columns: 1fr;
+
     gap: 14px;
 }
 
@@ -522,9 +502,23 @@ form {
 .features-section,
 .transformation-section {
     width: 100%;
-    max-width: 400px;
+
+    /* Controle largura máxima */
+    /* max-width: 400px; */
+    
     padding: 20px;
 }
+
+.container{
+    width: 100%;
+    padding: 20px;
+}
+
+/* 
+.features-section,
+.transformation-section{
+    max-width: 400px;
+} */
 
 .container {
     text-align: center;
@@ -754,6 +748,121 @@ form {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+@media (min-width: 48rem){
+
+    form{
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .pag-cadastro{
+         grid-template-columns: 1fr 1fr;
+         display: grid;
+    }
+
+    .cadastro-acoes {
+    grid-column: 1; /* ações — formulário/login — à esquerda */
+  }
+
+  .cadastro-info {
+    grid-column: 2; /* apresentação à direita */
+  }
+
+}
+
+@media (min-width: 48rem){
+
+    .transformation-section{
+        grid-column: 1;
+        justify-content: center;
+    }
+
+    .step-cards{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .features-section{
+        grid-column: 1;
+    }
+
+    .student-card,
+    .students-list{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .resource-cards{
+        grid-column: 2;
+        justify-content: center;
+    }
+
+    .card-container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .mago-img{
+        width:70%
+    }
+}
+
+/* Estilizando a pág--------------- */
+
+@media (min-width: 48rem) {
+    .container {
+        max-width: 1000px;
+    }
+
+    .pag-cadastro {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+        gap: 28px;
+        align-items: stretch;
+        min-height: 560px;
+    }
+
+    .cadastro-acoes {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+    }
+
+    .cadastro-info {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 32px;
+        min-height: 560px;
+        border-radius: 4px;
+        background-color: #211a32;
+
+        background-image: url("assets/images/fundo-estrelado-recorte.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .cadastro-info .mago-img {
+        width: min(100%, 420px);
+    }
+
+    .cadastro-info .subtitle,
+    .cadastro-info .description {
+        max-width: 40ch;
+    }
+
+    .cadastro-acoes form {
+        max-width: 100%;
+    }
+}
+
+
 
 /* ---------- painel autenticado na index.html ---------- */
 .dashboard-view {
@@ -1052,5 +1161,4 @@ body.is-dashboard {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
->>>>>>> Stashed changes
 }

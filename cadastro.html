@@ -25,42 +25,63 @@
 
     <div class="container">
         <main class="content">
-            <div class="hero-brand">
-                <img src="assets/images/logo-grimorio-dev.svg" alt="Mago Grimório Dev" class="mago-img">
-            </div>
 
-            <p class="subtitle">Transforme sua rotina de estudos em conquistas reais.</p>
-            <p class="description">
+            <!-- SEÇÃO de CADASTRO------------------------- -->
+
+            <section class="pag-cadastro">
+            
+                <!-- Div das informações do cadastro (direita) -->
+                
+                <div class="cadastro-info">
+                    
+                <div class="hero-brand">
+                    <img src="assets/images/logo-grimorio-dev.svg" alt="Mago Grimório Dev" class="mago-img">
+                </div>
+
+                <p class="subtitle">Transforme sua rotina de estudos em conquistas reais.</p>
+                <p class="description">
                 Quizzes, materiais de apoio e acompanhamento de desempenho em uma plataforma feita para impulsionar o seu futuro no Transforme-se.
-            </p>
-
-            <h2>Junte-se a nós gratuitamente!</h2>
-
-            <form action="quiz.html">
-                <div class="input-group">
-                    <label for="username">Nome de Usuário:</label>
-                    <input type="text" id="username" name="username" maxlength="16" required>
-                    <span class="counter">0/16</span>
-                </div>
-
-                <div class="input-group">
-                    <label for="email">E-mail:</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="input-group">
-                    <label for="senha">Senha:</label>
-                    <input type="password" id="senha" name="senha" minlength="8" required>
-                    <span class="helper">8+ caracteres</span>
-                </div>
-
-                <button type="submit" class="btn-cadastrar">Cadastre-se</button>
-            </form>
-
-            <div class="login-redirect">
-                <p>Ou</p>
-                <a href="index.html">Login</a>
+                </p>
+                
             </div>
+            
+            <!-- Div das ações do cadastro (esquerda) -->
+            
+            <div class="cadastro-acoes">
+                
+                <h2>Junte-se a nós gratuitamente!</h2>
+                
+                <form action="quiz.html">
+                    <div class="input-group">
+                        <label for="username">Nome de Usuário:</label>
+                        <input type="text" id="username" name="username" maxlength="16" required>
+                        <span class="counter">0/16</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="senha" minlength="8" required>
+                        <span class="helper">8+ caracteres</span>
+                    </div>
+
+                    <button type="submit" class="btn-cadastrar">Cadastre-se</button>
+                </form>
+
+                <div class="login-redirect">
+                    <p>Ou</p>
+                    <a href="index.html">Login</a>
+                </div>
+
+            </div>
+
+            </section>
+
+            <!-- FEATURES SECTION--------------------- -->
 
             <section class="features-section">
                 <h2>O que nossa plataforma oferece?</h2>
@@ -96,6 +117,10 @@
                 </div>
 
                 <div class="resource-cards">
+
+                    <h2> Recursos </h2>
+                    <div class="card-container">
+
                     <div class="card">
                         <div class="card-icon" aria-hidden="true">?</div>
                         <div class="card-content">
@@ -128,6 +153,8 @@
                         </div>
                     </div>
                 </div>
+                    </div>
+
             </section>
 
             <section class="transformation-section">
