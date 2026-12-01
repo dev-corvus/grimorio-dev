@@ -872,6 +872,10 @@ form {
     flex-shrink: 0;
 }
 
+.card-icon img {
+    filter: brightness(0) invert(1);
+}
+
 .step-number {
     background-color: #ffffff;
     color: var(--bg-dark);
