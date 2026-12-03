@@ -85,6 +85,86 @@ body.has-site-header {
     margin-left: auto;
 }
 
+.site-header .account {
+    position: relative;
+}
+
+.site-header .account-trigger {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d4aff5;
+    border-radius: 50%;
+    background: #2d2438;
+    color: #dedbea;
+    cursor: pointer;
+}
+
+.site-header .account-menu {
+    position: absolute;
+    top: calc(100% + 20px);
+    right: -14px;
+    z-index: 2;
+    width: 172px;
+    padding: 12px 0;
+    border-radius: 20px;
+    background: #30243c;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+.site-header .account-menu::before {
+    position: absolute;
+    top: -12px;
+    right: 24px;
+    width: 0;
+    height: 0;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid #756a7d;
+    border-left: 8px solid transparent;
+    content: "";
+}
+
+.site-header .account-menu[hidden] {
+    display: none;
+}
+
+.site-header .menu-item {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    color: #d4aff5;
+    font-size: 0.875rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.site-header .menu-item:hover {
+    background: rgb(255 255 255 / 7%);
+}
+
+.site-header .menu-item svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    fill: currentColor;
+}
+
+.account-feedback {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .quiz-status {
     width: 100%;
     min-height: 32px;
