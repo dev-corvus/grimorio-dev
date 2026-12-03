@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="nav.css" />
   </head>
-  <body>
+  <body class="has-site-header">
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Grimório Dev - início">
         <img src="assets/images/logo-circle-grimorio-dev.svg" alt="" />
@@ -21,10 +21,10 @@
 
       <nav class="main-nav" aria-label="Navegação principal">
         <ul>
-          <li><a href="sobre.html">Sobre nós</a></li>
-          <li><a href="cadastro.html">Cadastro</a></li>
           <li><a href="quiz.html">Quizzes</a></li>
           <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="planos.html" aria-current="page">Assinatura</a></li>
         </ul>
       </nav>
 
@@ -34,12 +34,12 @@
           id="account-trigger"
           type="button"
           aria-label="Abrir menu da conta de Usuário"
-          aria-expanded="true"
+          aria-expanded="false"
           aria-controls="account-menu"
         >
           U
         </button>
-        <nav class="account-menu" id="account-menu" aria-label="Menu da conta">
+        <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
           <button
             class="menu-item"
             type="button"
@@ -75,6 +75,7 @@
         </nav>
       </div>
     </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
 
     <!-- Conteúdo Principal -->
     <main class="main-container">
@@ -170,5 +171,5 @@
     </footer>
   </body>
 
-  <script src="script.js"></script>
+  <script type="module" src="./script.js"></script>
 </html>

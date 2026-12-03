@@ -56,6 +56,50 @@ body {
   color: var(--pale-sky);
 }
 
+.site-header .account {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.site-header .account-menu {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: -14px;
+  z-index: 2;
+  width: 172px;
+  padding: 12px 0;
+  border-radius: 20px;
+  background: #30243c;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+.site-header .account-menu[hidden] {
+  display: none;
+}
+
+.site-header .menu-item {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #d4aff5;
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-header .menu-item svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: currentColor;
+}
+
 /* Banner Hero Space */
 .hero {
   background: radial-gradient(
