@@ -7,9 +7,13 @@
     <link rel="icon" href="assets/images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css">
-    <script src="quiz.js" defer></script>
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        await requireAuthenticatedUser();
+    </script>
 </head>
-<body class="has-site-header">
+<body class="has-site-header auth-pending">
     <header class="site-header quiz-header">
         <a class="brand" href="index.html" aria-label="Grimório Dev - início">
             <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
