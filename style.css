@@ -999,6 +999,14 @@ form {
     display: none;
 }
 
+body.auth-pending {
+    visibility: hidden;
+}
+
+.input-group[hidden] {
+    display: none;
+}
+
 body.is-dashboard {
     min-height: 100vh;
     margin: 0;

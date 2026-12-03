@@ -2,24 +2,21 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
-    <link rel="icon" href="assets/images/favicon.svg">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css">
-</head>
-<body>
-<!-- -------------------------------- MAIN --------------------------------  -->
-<!-- -------------------------------- HERO --------------------------------  -->
-<!-- -------------------------------- ABOUT(PROJETO) --------------------------------  -->
-<!-- -------------------------------- FOOTER --------------------------------  -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17171f">
     <title>Início | Grimório Dev</title>
     <link rel="icon" href="assets/images/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="nav.css?v=2">
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        if (await requireAuthenticatedUser()) {
+            await import("./script.js");
+        }
+    </script>
 </head>
-<body class="is-dashboard">
+<body class="is-dashboard auth-pending">
     <div class="dashboard-view">
         <header class="site-header">
             <a class="brand" href="index.html" aria-label="Grimório Dev - início">
@@ -54,7 +51,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
                         <span>Configurações</span>
                     </button>
-                    <a class="menu-item" href="cadastro.html">
+                    <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
                         <span>Sair</span>
                     </a>

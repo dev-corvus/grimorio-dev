@@ -82,6 +82,36 @@
 └── README.md
 ```
 
+## Supabase login setup
+
+The login form accepts an email or a username. Username resolution runs only in the
+`login` Edge Function, using its server-side service-role client; the service-role
+key is never included in the frontend.
+
+1. Apply the migration with `supabase db push`. It creates an access-restricted rate-limit
+   store and a trigger that writes new signup usernames to `public.profiles` in
+   lowercase. It does not change `public.profiles` RLS policies.
+2. Deploy the function with `supabase functions deploy login`. The function
+   intentionally disables gateway JWT verification so unauthenticated users can
+   sign in; it performs its own credential verification and rate limiting.
+3. Configure `LOGIN_ALLOWED_ORIGINS` as a comma-separated list of exact origins,
+   for example:
+
+   ```sh
+   supabase secrets set LOGIN_ALLOWED_ORIGINS="https://dev-corvus.github.io,http://localhost:5500,http://127.0.0.1:5500"
+   ```
+
+   The production origin must match where the site is hosted. Local development
+   is limited to the listed localhost origins.
+4. Confirm the Supabase project URL and publishable/anon key in
+   `backend/supabaseClient.js` belong to the same project as the Edge Function.
+
+The database migration assumes `public.profiles` has `id` and `username` columns
+and that `id` references `auth.users.id`. Username login requires profiles to
+contain a lowercase username; the migration provisions this for new signups.
+Rate limits are 10 attempts per identifier and 50 attempts per client IP in a
+15-minute window. Both invalid-credential responses are intentionally identical.
+
 ## <span style="display: flex; gap: 8px;"><img src="./assets/images/icons/book-icon.png"> 7. Reflection & Retrospective
 
 This section turns a generic project into a compelling case study.
