@@ -3,7 +3,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const invalidCredentials = { error: "Usuário/e-mail ou senha inválidos." };
 const maxRequestBytes = 8192;
 const dummyUserId = "00000000-0000-0000-0000-000000000000";
+const productionOrigin = "https://grimorio-dev.vercel.app";
 const defaultAllowedOrigins = [
+  productionOrigin,
   "https://dev-corvus.github.io",
   "http://localhost:5500",
   "http://127.0.0.1:5500",
@@ -122,11 +124,14 @@ function jsonResponse(
 async function handleLogin(request: Request): Promise<Response> {
   const origin = request.headers.get("origin") ?? "";
   if (!allowedOrigins.has(origin)) {
-    return new Response(null, { status: 403 });
+    return new Response(null, {
+      status: 403,
+      headers: responseHeaders(productionOrigin),
+    });
   }
 
   if (request.method === "OPTIONS") {
-    return new Response(null, { headers: responseHeaders(origin) });
+    return new Response(null, { status: 204, headers: responseHeaders(origin) });
   }
 
   if (request.method !== "POST") {

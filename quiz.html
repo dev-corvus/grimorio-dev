@@ -87,8 +87,24 @@
         </section>
 
         <section id="quiz-controles" class="pular" aria-label="Controles da questão">
-            <button type="button" id="btn-pular" class="btn-pular">Pular</button>
-            <button type="button" id="btn-proxima" class="btn-cadastrar quiz-btn-proxima" hidden>Próxima</button>
+            <div class="quiz-hint">
+                <button
+                    type="button"
+                    id="btn-dica"
+                    class="quiz-hint-button"
+                    aria-label="Mostrar dica do Deninho"
+                    aria-controls="quiz-dica"
+                >
+                    <img src="assets/images/deninho-dica.png" alt="">
+                </button>
+                <p id="quiz-dica" class="quiz-hint-message" role="status" aria-live="polite">
+                    Toque no Deninho para ver uma dica.
+                </p>
+            </div>
+            <div class="quiz-actions">
+                <button type="button" id="btn-pular" class="btn-pular">Pular</button>
+                <button type="button" id="btn-proxima" class="btn-cadastrar quiz-btn-proxima" hidden>Próxima</button>
+            </div>
         </section>
     </main>
 

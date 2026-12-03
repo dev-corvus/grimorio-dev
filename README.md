@@ -98,7 +98,7 @@ key is never included in the frontend.
    for example:
 
    ```sh
-   supabase secrets set LOGIN_ALLOWED_ORIGINS="https://dev-corvus.github.io,http://localhost:5500,http://127.0.0.1:5500"
+   supabase secrets set LOGIN_ALLOWED_ORIGINS="https://grimorio-dev.vercel.app,https://dev-corvus.github.io,http://localhost:5500,http://127.0.0.1:5500"
    ```
 
    The production origin must match where the site is hosted. Local development
@@ -111,6 +111,12 @@ and that `id` references `auth.users.id`. Username login requires profiles to
 contain a lowercase username; the migration provisions this for new signups.
 Rate limits are 10 attempts per identifier and 50 attempts per client IP in a
 15-minute window. Both invalid-credential responses are intentionally identical.
+
+## Quiz hint setup
+
+Apply the `20261203000300_quiz_question_hints.sql` migration with `supabase db push`.
+It adds a nullable `hint` column to `public.quiz_questions`. Enter a hint for each
+question in Supabase; the quiz loads it when the Deninho hint button is clicked.
 
 ## <span style="display: flex; gap: 8px;"><img src="./assets/images/icons/book-icon.png"> 7. Reflection & Retrospective
 

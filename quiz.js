@@ -26,6 +26,8 @@ const els = {
   controles: document.getElementById("quiz-controles"),
   btnPular: document.getElementById("btn-pular"),
   btnProxima: document.getElementById("btn-proxima"),
+  btnDica: document.getElementById("btn-dica"),
+  dica: document.getElementById("quiz-dica"),
   btnJogarNovamente: document.getElementById("btn-jogar-novamente"),
   playerName: document.getElementById("player-name"),
   btnSalvar: document.getElementById("btn-salvar-pontuacao"),
@@ -48,6 +50,8 @@ async function loadQuestions() {
   els.pergunta.textContent = "Carregando questões...";
   els.alternativas.innerHTML = "";
   els.feedback.textContent = "";
+  els.btnDica.disabled = true;
+  els.dica.textContent = "Toque no Deninho para ver uma dica.";
   els.resultado.hidden = true;
   els.container.hidden = false;
   els.controles.hidden = false;
@@ -98,6 +102,8 @@ function renderQuestion() {
   els.feedback.textContent = "";
   els.btnProxima.hidden = true;
   els.btnPular.disabled = false;
+  els.btnDica.disabled = false;
+  els.dica.textContent = "Toque no Deninho para ver uma dica.";
 
   // options comes back as a JS array from JSONB, or string if parsed manually
   const options = Array.isArray(q.options) ? q.options : JSON.parse(q.options);
@@ -112,6 +118,40 @@ function renderQuestion() {
     btn.addEventListener("click", () => handleAnswer(optText, btn));
     els.alternativas.appendChild(btn);
   });
+}
+
+async function showHint() {
+  const question = state.questions[state.currentIndex];
+  if (!question) return;
+
+  els.btnDica.disabled = true;
+  els.dica.textContent = "Carregando dica...";
+
+  const providedHint =
+    typeof question.hint === "string" ? question.hint.trim() : "";
+  if (providedHint) {
+    els.dica.textContent = providedHint;
+    return;
+  }
+
+  let query = supabase.from("quiz_questions").select("hint").limit(1);
+  query =
+    question.id !== undefined && question.id !== null
+    ? query.eq("id", question.id)
+    : query.eq("question", question.question);
+
+  const { data, error } = await query.maybeSingle();
+  if (state.questions[state.currentIndex] !== question) return;
+
+  if (error) {
+    console.error("Erro ao buscar dica:", error);
+    els.dica.textContent = "Não foi possível carregar a dica. Tente novamente.";
+    els.btnDica.disabled = false;
+    return;
+  }
+
+  const hint = typeof data?.hint === "string" ? data.hint.trim() : "";
+  els.dica.textContent = hint || "Ainda não há uma dica cadastrada para esta questão.";
 }
 
 function handleAnswer(selectedOption, clickedBtn) {
@@ -209,6 +249,7 @@ async function saveScore() {
 }
 
 els.btnPular.addEventListener("click", handleSkip);
+els.btnDica.addEventListener("click", showHint);
 els.btnProxima.addEventListener("click", nextStep);
 els.btnJogarNovamente.addEventListener("click", loadQuestions);
 if (els.btnSalvar) {
