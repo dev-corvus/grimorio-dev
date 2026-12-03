@@ -774,3 +774,30 @@ form {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+/* ---------- botões Pular / Próxima alinhados ---------- */
+.pular {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.pular .btn-pular,
+.pular .quiz-btn-proxima {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    min-width: 140px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 20px;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* o display acima anula o atributo hidden, então ele é reforçado aqui */
+.pular button[hidden] {
+    display: none;
+}
