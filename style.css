@@ -791,7 +791,7 @@ form {
 .features-section,
 .transformation-section {
     width: 100%;
-    
+
 /* 
     max-width: 400px; */
 
@@ -934,7 +934,6 @@ form {
     background-color: #ffffff;
     color: var(--bg-dark);
     width: 28px;
-    height: 28px;
     border-radius: 50%;
     display: flex;
     align-items: center;
