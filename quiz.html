@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Grimório Dev</title>
+    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css?v=2">
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        if (await requireAuthenticatedUser()) {
+            await import("./script.js");
+        }
+    </script>
+    <script type="module" src="./quiz.js"></script>
+</head>
+<body class="has-site-header auth-pending">
+    <header class="site-header quiz-header">
+        <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+            <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+            <span>Grimório Dev</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul>
+                <li><a href="quiz.html" aria-current="page">Quizzes</a></li>
+                <li><a href="ranking.html">Ranking</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="planos.html">Assinatura</a></li>
+            </ul>
+        </nav>
+        <div class="account nav-trailing">
+            <button
+                class="account-trigger"
+                id="account-trigger"
+                type="button"
+                aria-label="Abrir menu da conta de Usuário"
+                aria-expanded="false"
+                aria-controls="account-menu"
+            >U</button>
+            <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+                <button class="menu-item" type="button" data-message="A página do seu perfil estará disponível em breve.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                    <span>Meu Perfil</span>
+                </button>
+                <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+                    <span>Configurações</span>
+                </button>
+                <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+
+    <div class="quiz-status" aria-live="polite">
+        <span id="quiz-progresso">Questão 1/4</span>
+        <strong id="quiz-pontos">0 pts</strong>
+    </div>
+
+    <main class="quiz-main">
+        <section id="quiz-container" aria-labelledby="quiz-pergunta">
+            <p id="quiz-tema" class="quiz-tema">HTML &amp; Web</p>
+            <h1 id="quiz-pergunta">Carregando questão...</h1>
+
+            <div id="quiz-alternativas" class="alternativas" role="group" aria-label="Alternativas da questão">
+                <button type="button" class="bt-alt">A - Alternativa</button>
+                <button type="button" class="bt-alt">B - Alternativa</button>
+                <button type="button" class="bt-alt">C - Alternativa</button>
+                <button type="button" class="bt-alt">D - Alternativa</button>
+            </div>
+
+            <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="quiz-resultado" class="quiz-resultado" hidden>
+            <h1>Quiz concluído!</h1>
+            <p id="resultado-resumo"></p>
+            <div class="quiz-acoes-finais">
+                <button type="button" id="btn-jogar-novamente" class="btn-cadastrar">Jogar novamente</button>
+                <a href="ranking.html" class="botao">Ver Ranking</a>
+            </div>
+        </section>
+
+        <section id="quiz-controles" class="pular" aria-label="Controles da questão">
+            <div class="quiz-hint">
+                <button
+                    type="button"
+                    id="btn-dica"
+                    class="quiz-hint-button"
+                    aria-label="Mostrar dica do Deninho"
+                    aria-controls="quiz-dica"
+                >
+                    <img src="assets/images/deninho-dica.png" alt="">
+                </button>
+                <p id="quiz-dica" class="quiz-hint-message" role="status" aria-live="polite">
+                    Toque no Deninho para ver uma dica.
+                </p>
+            </div>
+            <div class="quiz-actions">
+                <button type="button" id="btn-pular" class="btn-pular">Pular</button>
+                <button type="button" id="btn-proxima" class="btn-cadastrar quiz-btn-proxima" hidden>Próxima</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footp">
+        <p class="pp">&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

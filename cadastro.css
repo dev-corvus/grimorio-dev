@@ -1,1 +1,121 @@
+/* ---------As estilizações que eu tinha usado na pág de cadastro */
+
+@media (min-width: 900px) {
+    .step-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 48rem){
+    form{
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .pag-cadastro{
+         grid-template-columns: 1fr 1fr;
+         display: grid;
+    }
+
+
+    .cadastro-acoes {
+    grid-column: 1;
+  }
+
+
+  .cadastro-info {
+    grid-column: 2;
+  }
+}
+
+
+@media (min-width: 48rem){
+
+    .transformation-section{
+        grid-column: 1;
+        justify-content: center;
+    }
+
+    .step-cards{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .features-section{
+        grid-column: 1;
+    }
+
+    .student-card,
+    .students-list{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .resource-cards{
+        grid-column: 2;
+        justify-content: center;
+    }
+
+    .card-container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .mago-img{
+        width:70%
+    }
+}
+
+@media (min-width: 48rem) {
+    .container {
+        max-width: 1000px;
+    }
+
+    .pag-cadastro {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+        gap: 28px;
+        align-items: stretch;
+        min-height: 560px;
+    }
+
+    .cadastro-acoes {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+    }
+
+    .cadastro-info {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 32px;
+        min-height: 560px;
+        border-radius: 4px;
+        background-color: #211a32;
+
+
+        background-image: url("assets/images/fundo-estrelado-recorte.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .cadastro-info .mago-img {
+        width: min(100%, 420px);
+    }
+
+    .cadastro-info .subtitle,
+    .cadastro-info .description {
+        max-width: 40ch;
+    }
+
+    .cadastro-acoes form {
+        max-width: 100%;
+    }
+}
 

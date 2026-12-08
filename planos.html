@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grimório Dev - Financeiro & Planos</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="planos.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="nav.css" />
+  </head>
+  <body class="has-site-header">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+        <img src="assets/images/logo-circle-grimorio-dev.svg" alt="" />
+        <span>Grimório Dev</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="quiz.html">Quizzes</a></li>
+          <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="planos.html" aria-current="page">Assinatura</a></li>
+        </ul>
+      </nav>
+
+      <div class="account nav-trailing">
+        <button
+          class="account-trigger"
+          id="account-trigger"
+          type="button"
+          aria-label="Abrir menu da conta de Usuário"
+          aria-expanded="false"
+          aria-controls="account-menu"
+        >
+          U
+        </button>
+        <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+          <button
+            class="menu-item"
+            type="button"
+            data-message="A página do seu perfil estará disponível em breve."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"
+              />
+            </svg>
+            <span>Meu Perfil</span>
+          </button>
+          <button
+            class="menu-item"
+            type="button"
+            data-message="As configurações da conta estarão disponíveis em breve."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+              />
+            </svg>
+            <span>Configurações</span>
+          </button>
+          <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"
+              />
+            </svg>
+            <span>Sair</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-container">
+      <!-- Seção: Modelo de Receita & Custos -->
+      <section class="info-section">
+        <h2>Nosso Modelo de Receita</h2>
+        <p>
+          A plataforma digital educacional Grimório Dev ajuda estudantes a
+          organizar seus estudos, praticar exercícios e acompanhar seu
+          desempenho. Nossa receita garante a manutenção, hospedagem do site,
+          domínio, desenvolvimento da plataforma, criação de conteúdos e
+          divulgação.
+        </p>
+      </section>
+
+      <!-- Seção de Planos -->
+      <section class="pricing-section">
+        <h2>Planos de Assinatura</h2>
+
+        <div class="pricing-cards">
+          <!-- Plano Estudantes -->
+          <div class="card featured">
+            <span class="badge">Recomendado</span>
+            <div class="card-header">
+              <h3>Estudantes</h3>
+              <p>
+                Acesso completo para alunos organizarem seus estudos e
+                acelerarem o aprendizado.
+              </p>
+            </div>
+            <div class="price">
+              <span class="amount">R$ 9,90</span>
+              <span class="period">/ mês</span>
+            </div>
+            <ul class="features">
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Organização completa de
+                estudos
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Prática de exercícios
+                ilimitada
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Acompanhamento de
+                desempenho
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Conteúdos e atualizações
+                contínuas
+              </li>
+            </ul>
+            <button class="btn btn-primary">Assinar Agora</button>
+          </div>
+
+          <!-- Plano Instituições -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Instituições de Ensino</h3>
+              <p>
+                Para escolas e cursos interessados em acompanhar a evolução de
+                suas turmas.
+              </p>
+            </div>
+            <div class="price">
+              <span class="amount">Sob consulta</span>
+            </div>
+            <ul class="features">
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Tudo do plano Estudante
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Painel de acompanhamento de
+                turmas
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Licenciamento em lote
+              </li>
+              <li>
+                <i class="fa-solid fa-sparkles"></i> Suporte e relatórios
+                dedicados
+              </li>
+            </ul>
+            <button class="btn btn-secondary">Falar com Consultor</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>© 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+  </body>
+
+  <script type="module" src="./script.js"></script>
+</html>

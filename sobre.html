@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre</title>
+
+    <link rel="icon" href="assets/images/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="nav.css?v=2" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body class="has-site-header">
+    <!-- -------------------------------- HEADER --------------------------------  -->
+    <!-- Cabeçalho  -->
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+        <img src="assets/images/logo-circle-grimorio-dev.svg" alt="" />
+        <span>Grimório Dev</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="quiz.html">Quizzes</a></li>
+          <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+          <li><a href="planos.html">Assinatura</a></li>
+        </ul>
+      </nav>
+      <div class="account nav-trailing">
+        <button
+          class="account-trigger"
+          id="account-trigger"
+          type="button"
+          aria-label="Abrir menu da conta de Usuário"
+          aria-expanded="false"
+          aria-controls="account-menu"
+        >U</button>
+        <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+          <button class="menu-item" type="button" data-message="A página do seu perfil estará disponível em breve.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+            <span>Meu Perfil</span>
+          </button>
+          <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+            <span>Configurações</span>
+          </button>
+          <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+            <span>Sair</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+
+    <!-- <header class="header-about"> 
+    <div class="logo"> <a href="index.html"> <img src="assets\images/logo-circle-grimorio-dev.svg" alt="Ícone da logo"></a>
+    </div>
+
+    <a href="#about-us">Sobre nós</a>
+    <a href="#our-mascot">Nosso mascote</a>
+    <a href="#pillars">Pilares</a>
+    <a href="#mission">Nossa missão</a>
+</header> -->
+
+    <!-- -------------------------------- MAIN --------------------------------  -->
+    <main>
+      <section class="hero-section">
+        <div class="logo-grimorio">
+          <img
+            src="assets/images/logo-grimorio-dev.svg"
+            alt="logo grimório dev"
+          />
+        </div>
+
+        <h1>
+          <strong>Conectando esforço, gamificação e aprendizado</strong>: o
+          Grimório Dev transforma a forma como você aprende e conquista seu
+          espaço no mercado.
+        </h1>
+      </section>
+
+      <section id="about-us" class="our-story">
+        <h2>Nossa História (Quem somos e por que existimos)</h2>
+        <p>
+          Aprender a programar pode parecer, no começo, como tentar decifrar um
+          idioma desconhecido cheio de regras complexas. Foi pensando em tornar
+          essa jornada mais leve e intuitiva que nasceu o
+          <strong>Grimório Dev</strong>.
+        </p>
+
+        <p>
+          Idealizado por estudantes de tecnologia dentro do programa
+          <strong>Transforme-se</strong>, o projeto surgiu de uma necessidade
+          real: criar um ambiente de estudos que fugisse dos materiais densos e
+          cansativos.
+        </p>
+
+        <p>
+          Nosso objetivo é unir organização, prática constante e uma pitada de
+          magia para ajudar futuros desenvolvedores a dominarem a programação
+          passo a passo!
+          <strong> Sem perder a motivação no meio do caminho.</strong>
+        </p>
+      </section>
+
+      <section id="our-mascot" class="about-mascot">
+        <img src="assets/images/mascote-sobre.svg" alt="mascote Deninho" />
+
+        <div>
+          <h2>Conheça o nosso mascote - Deninho</h2>
+          <p>
+            Este é o Deninho, nosso mascote e companheiro da sua jornada! Um
+            gatinho mágico que representa a curiosidade, a criatividade e a
+            vontade de aprender.
+          </p>
+
+          <p>
+            Ele está aqui para tornar sua jornada no Grimório Dev ainda mais
+            divertida, incentivando você a explorar novos conhecimentos e
+            superar desafios.
+          </p>
+        </div>
+      </section>
+
+      <section id="pillars" class="platform-pillars">
+        <h2>Pilares da plataforma</h2>
+        <ul>
+          <li>
+            <strong>Resumos diretos ao ponto</strong>: Esqueça os textos
+            intermináveis. Reunimos os principais conceitos de desenvolvimento
+            em guias claros, estruturados e fáceis de consultar sempre que bater
+            aquela dúvida no código.
+          </li>
+
+          <li>
+            <strong>Quizzes e desafios</strong>: Na programação, a prática é o
+            que realmente fixa o aprendizado. Nossos quizzes interativos
+            permitem testar seus conhecimentos na hora e identificar pontos de
+            melhoria de forma dinâmica.
+          </li>
+
+          <li>
+            <strong>Gamificação e ranking</strong>: Estudar sozinho não precisa
+            ser monótono. Com nosso sistema de pontuação e ranking, cada aula
+            revisada e cada acerto fazem você subir de nível, transformando a
+            rotina de estudos em um hábito consistente.
+          </li>
+        </ul>
+      </section>
+
+      <section id="mission" class="our-mission">
+        <h2>Nossa missão</h2>
+        <p>
+          Acreditamos que a tecnologia deve ser uma porta aberta para todos. O
+          <strong>Grimório Dev</strong> é uma plataforma feita de estudantes
+          para estudantes, desenhada para guiar desde quem está escrevendo seu
+          primeiro "Hello, World!" até quem busca revisar fundamentos
+          importantes do dia a dia dev.
+        </p>
+      </section>
+
+      <section class="study">
+        <p>
+          Pronto para desvendar os próximos códigos e evoluir suas habilidades?
+          Explore nossos resumos, teste sua lógica nos quizzes e comece sua
+          jornada agora mesmo!
+        </p>
+        <a href="cadastro.html">
+          <button class="study-button">Clique e começe seus estudos</button>
+        </a>
+      </section>
+    </main>
+
+    <!-- -------------------------------- FOOTER --------------------------------  -->
+    <footer class="footp">
+      <p class="pp">© 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking | Grimório Dev</title>
+    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css?v=2">
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        if (await requireAuthenticatedUser()) {
+            await import("./script.js");
+        }
+    </script>
+</head>
+<body class="has-site-header auth-pending">
+    <header class="site-header topo">
+        <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+            <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+            <span>Grimório Dev</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul>
+                <li><a href="quiz.html">Quizzes</a></li>
+                <li><a href="ranking.html" aria-current="page">Ranking</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="planos.html">Assinatura</a></li>
+            </ul>
+        </nav>
+        <div class="account nav-trailing">
+            <button
+                class="account-trigger"
+                id="account-trigger"
+                type="button"
+                aria-label="Abrir menu da conta de Usuário"
+                aria-expanded="false"
+                aria-controls="account-menu"
+            >U</button>
+            <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+                <button class="menu-item" type="button" data-message="A página do seu perfil estará disponível em breve.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                    <span>Meu Perfil</span>
+                </button>
+                <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+                    <span>Configurações</span>
+                </button>
+                <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+
+    <main class="pagina">
+        <h1 class="titulo">Ranking</h1>
+
+        <section class="podio" aria-label="Três primeiros colocados">
+            <a href="#" class="podio__item podio__item--2">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+            </a>
+            <a href="#" class="podio__item podio__item--1">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+            </a>
+            <a href="#" class="podio__item podio__item--3">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+            </a>
+        </section>
+
+        <section class="lista" aria-label="Classificação completa">
+            <ol class="lista__itens">
+                <li><a href="#" class="jogador"><span class="jogador__pos">1</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+                <li><a href="#" class="jogador"><span class="jogador__pos">2</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+                <li><a href="#" class="jogador"><span class="jogador__pos">3</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+                <li><a href="#" class="jogador"><span class="jogador__pos">4</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+                <li><a href="#" class="jogador"><span class="jogador__pos">5</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+                <li><a href="#" class="jogador"><span class="jogador__pos">6</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
+            </ol>
+        </section>
+
+        <a href="index.html" class="botao">pular</a>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
