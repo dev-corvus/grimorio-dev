@@ -526,6 +526,11 @@ form {
     cursor: pointer;
 }
 
+.bt-alt--selecionada {
+    border-color: #a992ff;
+    background-color: rgba(169, 146, 255, 0.16);
+}
+
 /* classes que o quiz.js coloca depois que a pessoa responde */
 .bt-alt--correta {
     border-color: #2ecc71;
@@ -535,6 +540,23 @@ form {
 .bt-alt--errada {
     border-color: #e74c3c;
     background-color: rgba(231, 76, 60, 0.18);
+}
+
+.quiz-btn-enviar {
+    display: block;
+    width: auto;
+    min-width: 140px;
+    margin: 16px 0 0 auto;
+}
+
+.quiz-btn-enviar[hidden] {
+    display: none;
+}
+
+.quiz-btn-enviar:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: none;
 }
 
 .quiz-feedback {
@@ -583,12 +605,23 @@ form {
     gap: 16px;
 }
 
+.pular[hidden] {
+    display: none;
+}
+
 .quiz-hint {
     min-width: 0;
     flex: 1;
     display: flex;
     align-items: center;
     gap: 16px;
+}
+
+.quiz-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .quiz-hint-button {
@@ -773,6 +806,98 @@ form {
     flex: 0 0 auto;
     color: #aeb1c0;
     font-size: 0.82rem;
+}
+
+.podio__item > .ranking-profile-hover {
+    width: 100%;
+}
+
+.ranking-profile-hover {
+    position: relative;
+    display: inline-flex;
+    min-width: 0;
+}
+
+.ranking-profile-hover.jogador__nome {
+    overflow: visible;
+}
+
+.ranking-profile-trigger {
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.podio__item .ranking-profile-trigger {
+    text-align: center;
+}
+
+.ranking-profile-trigger:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid #b69aff;
+    outline-offset: 3px;
+}
+
+.avatar img,
+.jogador__foto img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.ranking-profile-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    z-index: 4;
+    width: min(280px, calc(100vw - 32px));
+    padding: 14px;
+    display: grid;
+    gap: 8px;
+    transform: translateX(-50%);
+    border: 1px solid #675578;
+    border-radius: 12px;
+    background: #211a2a;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 40%);
+    color: #dedbea;
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+}
+
+.ranking-profile-popover[hidden] {
+    display: none;
+}
+
+.ranking-profile-popover strong {
+    color: #fff;
+    font-size: 1rem;
+}
+
+.ranking-profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ranking-profile-tags > span {
+    padding: 2px 8px;
+    border: 1px solid #614a79;
+    border-radius: 999px;
+    background: #30243c;
+    color: #eadbff;
+    font-size: 0.78rem;
 }
 
 .botao {
@@ -1037,6 +1162,18 @@ form {
     }
 }
 
+@media (max-width: 520px) {
+    .podio__item .ranking-profile-popover {
+        left: 0;
+        transform: none;
+    }
+
+    .podio__item--3 .ranking-profile-popover {
+        right: 0;
+        left: auto;
+    }
+}
+
 @media (min-width: 900px) {
     .step-cards {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1044,9 +1181,19 @@ form {
 }
 
 @media (max-width: 639px) {
+    .pular {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .quiz-hint {
-        grid-template-columns: 64px minmax(0, 1fr);
+        width: 100%;
         gap: 8px;
+    }
+
+    .quiz-actions {
+        width: 100%;
+        justify-content: flex-end;
     }
 
     .quiz-hint-button {

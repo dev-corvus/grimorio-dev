@@ -13,7 +13,7 @@ accountTrigger.addEventListener("click", () => {
 });
 
 document.addEventListener("click", (event) => {
-    if (dashboardView.contains(event.target) && !event.target.closest(".account")) {
+    if ((!dashboardView || dashboardView.contains(event.target)) && !event.target.closest(".account")) {
         setMenuOpen(false);
     }
 });
@@ -33,7 +33,8 @@ accountMenu.addEventListener("click", (event) => {
     }
 });
 
-document.querySelector(".study-list").addEventListener("click", (event) => {
+const studyList = document.querySelector(".study-list");
+studyList?.addEventListener("click", (event) => {
     const studyButton = event.target.closest("[data-message]");
     if (studyButton) {
         accountMessage.textContent = studyButton.dataset.message;

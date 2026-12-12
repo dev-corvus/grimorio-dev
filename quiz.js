@@ -20,6 +20,7 @@ const els = {
   tema: document.getElementById("quiz-tema"),
   pergunta: document.getElementById("quiz-pergunta"),
   alternativas: document.getElementById("quiz-alternativas"),
+  btnEnviar: document.getElementById("btn-enviar"),
   feedback: document.getElementById("quiz-feedback"),
   resultado: document.getElementById("quiz-resultado"),
   resumo: document.getElementById("resultado-resumo"),
@@ -42,6 +43,8 @@ let state = {
   score: 0,
   correctCount: 0,
   answered: false,
+  selectedOption: null,
+  selectedButton: null,
   startedAt: Date.now(),
   savedScore: false,
 };
@@ -50,6 +53,8 @@ async function loadQuestions() {
   els.pergunta.textContent = "Carregando questões...";
   els.alternativas.innerHTML = "";
   els.feedback.textContent = "";
+  els.btnEnviar.disabled = true;
+  els.btnEnviar.hidden = false;
   els.btnDica.disabled = true;
   els.dica.textContent = "Toque no Deninho para ver uma dica.";
   els.resultado.hidden = true;
@@ -80,6 +85,8 @@ async function loadQuestions() {
     score: 0,
     correctCount: 0,
     answered: false,
+    selectedOption: null,
+    selectedButton: null,
     startedAt: Date.now(),
     savedScore: false,
   };
@@ -95,11 +102,15 @@ function renderQuestion() {
   const total = state.questions.length;
 
   state.answered = false;
+  state.selectedOption = null;
+  state.selectedButton = null;
   els.progresso.textContent = `Questão ${state.currentIndex + 1}/${total}`;
   els.pontos.textContent = `${state.score} pts`;
   els.tema.textContent = `${q.category.toUpperCase()} · ${q.difficulty} · ${q.topic}`;
   els.pergunta.textContent = q.question;
   els.feedback.textContent = "";
+  els.btnEnviar.disabled = true;
+  els.btnEnviar.hidden = false;
   els.btnProxima.hidden = true;
   els.btnPular.disabled = false;
   els.btnDica.disabled = false;
@@ -119,7 +130,8 @@ function renderQuestion() {
     btn.className = "bt-alt";
     const prefix = LETTERS[idx] ?? String(idx + 1);
     btn.textContent = `${prefix} - ${optText}`;
-    btn.addEventListener("click", () => handleAnswer(optText, btn));
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => selectAnswer(optText, btn));
     els.alternativas.appendChild(btn);
   });
 }
@@ -158,25 +170,41 @@ async function showHint() {
   els.dica.textContent = hint || "Ainda não há uma dica cadastrada para esta questão.";
 }
 
-function handleAnswer(selectedOption, clickedBtn) {
+function selectAnswer(selectedOption, clickedBtn) {
   if (state.answered) return;
+
+  if (state.selectedButton) {
+    state.selectedButton.classList.remove("bt-alt--selecionada");
+    state.selectedButton.setAttribute("aria-pressed", "false");
+  }
+
+  state.selectedOption = selectedOption;
+  state.selectedButton = clickedBtn;
+  clickedBtn.classList.add("bt-alt--selecionada");
+  clickedBtn.setAttribute("aria-pressed", "true");
+  els.btnEnviar.disabled = false;
+}
+
+function handleAnswer() {
+  if (state.answered || state.selectedOption === null || !state.selectedButton) return;
   state.answered = true;
   els.btnPular.disabled = true;
+  els.btnEnviar.hidden = true;
 
   const q = state.questions[state.currentIndex];
   const allButtons = els.alternativas.querySelectorAll("button.bt-alt");
   allButtons.forEach((b) => (b.disabled = true));
 
-  const isCorrect = selectedOption === q.correct_answer;
+  const isCorrect = state.selectedOption === q.correct_answer;
 
   if (isCorrect) {
     state.score += CONFIG.pointsPerQuestion;
     state.correctCount += 1;
     els.pontos.textContent = `${state.score} pts`;
-    clickedBtn.classList.add("correta");
+    state.selectedButton.classList.add("bt-alt--correta");
     els.feedback.textContent = `Correto! ${q.explanation}`;
   } else {
-    clickedBtn.classList.add("incorreta");
+    state.selectedButton.classList.add("bt-alt--errada");
     els.feedback.textContent = `Incorreto (resposta certa: ${q.correct_answer}). ${q.explanation}`;
   }
 
@@ -192,6 +220,7 @@ function handleSkip() {
 
   const q = state.questions[state.currentIndex];
   els.alternativas.querySelectorAll("button.bt-alt").forEach((b) => (b.disabled = true));
+  els.btnEnviar.hidden = true;
   els.feedback.textContent = `Questão pulada. Resposta certa: ${q.correct_answer} — ${q.explanation}`;
   els.btnProxima.hidden = false;
   els.btnProxima.textContent =
@@ -273,6 +302,7 @@ async function saveScore() {
 }
 
 els.btnPular.addEventListener("click", handleSkip);
+els.btnEnviar.addEventListener("click", handleAnswer);
 els.btnDica.addEventListener("click", showHint);
 els.btnProxima.addEventListener("click", nextStep);
 els.btnJogarNovamente.addEventListener("click", loadQuestions);

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | Grimório Dev</title>
+    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css?v=3">
+    <link rel="stylesheet" href="profile.css">
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        if (await requireAuthenticatedUser()) {
+            await import("./profile.js");
+        }
+    </script>
+</head>
+<body class="has-site-header auth-pending">
+    <header class="site-header topo">
+        <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+            <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+            <span>Grimório Dev</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul>
+                <li><a href="quiz.html">Quizzes</a></li>
+                <li><a href="ranking.html">Ranking</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="planos.html">Assinatura</a></li>
+            </ul>
+        </nav>
+        <div class="account nav-trailing">
+            <button class="account-trigger" id="account-trigger" type="button"
+                aria-label="Abrir menu da conta" aria-expanded="false" aria-controls="account-menu">U</button>
+            <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+                <a class="menu-item" href="profile.html" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                    <span>Meu Perfil</span>
+                </a>
+                <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+
+    <main class="profile-page">
+        <header class="profile-heading">
+            <p class="profile-eyebrow">SUA CONTA</p>
+            <h1>Meu Perfil</h1>
+            <p>Personalize seu perfil e conte para a comunidade o que você estuda.</p>
+        </header>
+
+        <section class="profile-card" aria-labelledby="public-profile-title">
+            <h2 id="public-profile-title">Perfil público</h2>
+            <p class="profile-card-intro">Estas informações aparecem no seu cartão ao passar pelo seu nome no ranking.</p>
+            <form id="profile-form">
+                <div class="profile-avatar-editor">
+                    <img id="avatar-preview" alt="Prévia da foto de perfil" hidden>
+                    <span id="avatar-fallback" aria-hidden="true">U</span>
+                    <div class="profile-avatar-actions">
+                        <label class="profile-button profile-button--secondary" for="avatar-file">Adicionar foto</label>
+                        <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                        <span class="profile-hint">PNG, JPG, WEBP ou GIF. Até 3 MB.</span>
+                    </div>
+                </div>
+
+                <label class="profile-field" for="profile-username">
+                    <span>Nome de usuário</span>
+                    <input id="profile-username" name="username" type="text" maxlength="16" required autocomplete="nickname">
+                </label>
+
+                <label class="profile-field" for="profile-study-work">
+                    <span>O que você estuda ou com o que trabalha?</span>
+                    <textarea id="profile-study-work" name="study_work" maxlength="240" rows="3"
+                        placeholder="Ex.: Estudante de Desenvolvimento Web"></textarea>
+                    <small>Até 240 caracteres.</small>
+                </label>
+
+                <fieldset class="profile-field">
+                    <legend>Stack de tecnologia</legend>
+                    <p class="profile-hint">Adicione até 12 tecnologias.</p>
+                    <div class="profile-tag-entry">
+                        <input id="tech-stack-input" type="text" maxlength="30" placeholder="Ex.: JavaScript" aria-label="Tecnologia para adicionar">
+                        <button class="profile-button profile-button--secondary" id="add-tech-button" type="button">Adicionar</button>
+                    </div>
+                    <ul class="profile-tags" id="tech-stack-tags" aria-label="Tecnologias selecionadas"></ul>
+                </fieldset>
+
+                <p class="profile-message" id="profile-message" role="status" aria-live="polite"></p>
+                <button class="profile-button" id="save-profile-button" type="submit">Salvar perfil</button>
+            </form>
+        </section>
+
+        <section class="profile-card" aria-labelledby="account-details-title">
+            <h2 id="account-details-title">Dados da conta</h2>
+            <p class="profile-card-intro">Seu e-mail e sua senha são privados e não aparecem no ranking.</p>
+            <form id="account-form">
+                <label class="profile-field" for="account-email">
+                    <span>E-mail</span>
+                    <input id="account-email" name="email" type="email" required autocomplete="email">
+                </label>
+                <label class="profile-field" for="account-password">
+                    <span>Nova senha <span class="profile-optional">(opcional)</span></span>
+                    <input id="account-password" name="password" type="password" minlength="8"
+                        autocomplete="new-password" placeholder="Deixe em branco para manter a senha atual">
+                </label>
+                <p class="profile-message" id="account-form-message" role="status" aria-live="polite"></p>
+                <button class="profile-button" id="save-account-button" type="submit">Atualizar dados</button>
+            </form>
+        </section>
+    </main>
+    <footer class="rodape">
+        <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
