@@ -60,29 +60,26 @@
         <h1 class="titulo">Ranking</h1>
 
         <section class="podio" aria-label="Três primeiros colocados">
-            <a href="#" class="podio__item podio__item--2">
+            <div class="podio__item podio__item--2" data-podium-position="2">
                 <span class="avatar" aria-hidden="true"></span>
                 <span class="podio__nome">Player</span>
-            </a>
-            <a href="#" class="podio__item podio__item--1">
+                <span class="podio__pontos"></span>
+            </div>
+            <div class="podio__item podio__item--1" data-podium-position="1">
                 <span class="avatar" aria-hidden="true"></span>
                 <span class="podio__nome">Player</span>
-            </a>
-            <a href="#" class="podio__item podio__item--3">
+                <span class="podio__pontos"></span>
+            </div>
+            <div class="podio__item podio__item--3" data-podium-position="3">
                 <span class="avatar" aria-hidden="true"></span>
                 <span class="podio__nome">Player</span>
-            </a>
+                <span class="podio__pontos"></span>
+            </div>
         </section>
 
         <section class="lista" aria-label="Classificação completa">
-            <ol class="lista__itens">
-                <li><a href="#" class="jogador"><span class="jogador__pos">1</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-                <li><a href="#" class="jogador"><span class="jogador__pos">2</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-                <li><a href="#" class="jogador"><span class="jogador__pos">3</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-                <li><a href="#" class="jogador"><span class="jogador__pos">4</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-                <li><a href="#" class="jogador"><span class="jogador__pos">5</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-                <li><a href="#" class="jogador"><span class="jogador__pos">6</span><span class="jogador__foto" aria-hidden="true"></span><span class="jogador__nome">Player name</span><span class="jogador__pontos">XX</span></a></li>
-            </ol>
+            <ol class="lista__itens" id="ranking-list"></ol>
+            <p id="ranking-status" role="status" aria-live="polite">Carregando ranking...</p>
         </section>
 
         <a href="index.html" class="botao">pular</a>
@@ -91,5 +88,75 @@
     <footer class="rodape">
         <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
     </footer>
+
+    <script type="module">
+        import { supabase } from "./backend/supabaseClient.js";
+
+        const rankingList = document.querySelector("#ranking-list");
+        const rankingStatus = document.querySelector("#ranking-status");
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) return "";
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+        }
+
+        async function loadRanking() {
+            if (!supabase) {
+                rankingStatus.textContent = "Não foi possível carregar o ranking.";
+                return;
+            }
+
+            const { data, error } = await supabase.rpc("get_quiz_ranking", { p_limit: 50 });
+            if (error) {
+                console.error("Erro ao carregar ranking:", error);
+                rankingStatus.textContent = "Não foi possível carregar o ranking.";
+                return;
+            }
+
+            if (!data?.length) {
+                rankingStatus.textContent = "Nenhum resultado cadastrado ainda.";
+                return;
+            }
+
+            rankingStatus.textContent = "";
+            rankingList.replaceChildren();
+
+            data.forEach((entry) => {
+                const position = Number(entry.position);
+
+                if (position <= 3) {
+                    const podium = document.querySelector(`[data-podium-position="${position}"]`);
+                    if (podium) {
+                        podium.querySelector(".podio__nome").textContent = entry.player_name;
+                        podium.querySelector(".podio__pontos").textContent =
+                            `${entry.points} pts`;
+                    }
+                }
+
+                const item = document.createElement("li");
+                const row = document.createElement("div");
+                row.className = "jogador";
+                row.innerHTML = `
+                    <span class="jogador__pos">${position}</span>
+                    <span class="jogador__foto" aria-hidden="true"></span>
+                    <span class="jogador__nome">${escapeHtml(entry.player_name)}</span>
+                    <span class="jogador__pontos">${entry.points} pts</span>
+                    <span class="jogador__tempo">${entry.score}/${entry.total_questions} · ${formatTime(entry.duration_seconds)}</span>
+                `;
+                item.append(row);
+                rankingList.append(item);
+            });
+        }
+
+        function escapeHtml(value) {
+            const element = document.createElement("span");
+            element.textContent = String(value ?? "");
+            return element.innerHTML;
+        }
+
+        await loadRanking();
+    </script>
 </body>
 </html>

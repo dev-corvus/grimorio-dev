@@ -711,6 +711,13 @@ form {
     white-space: nowrap;
 }
 
+.podio__pontos {
+    width: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #c7c9d6;
+}
+
 /* lista com o resto dos jogadores */
 .lista__itens {
     list-style: none;
@@ -760,6 +767,12 @@ form {
 .jogador__pontos {
     flex: 0 0 auto;
     font-weight: 700;
+}
+
+.jogador__tempo {
+    flex: 0 0 auto;
+    color: #aeb1c0;
+    font-size: 0.82rem;
 }
 
 .botao {

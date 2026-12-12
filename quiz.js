@@ -214,42 +214,62 @@ function showResult() {
 
   const total = state.questions.length;
   els.resumo.textContent = `Você acertou ${state.correctCount} de ${total} questões e fez ${state.score} pontos.`;
+  saveScore();
 }
 
 async function saveScore() {
-  if (state.savedScore || !els.playerName) return;
+  if (state.savedScore) return;
 
-  const playerName = els.playerName.value.trim();
-  if (!playerName) {
-    els.rankingStatus.textContent = "Digite um nome para salvar no ranking.";
+  const durationSeconds = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+  if (els.btnSalvar) els.btnSalvar.disabled = true;
+  if (els.rankingStatus) els.rankingStatus.textContent = "Salvando pontuação...";
+
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData?.user) {
+    if (els.btnSalvar) els.btnSalvar.disabled = false;
+    if (els.rankingStatus) {
+      els.rankingStatus.textContent = "Faça login novamente para salvar no ranking.";
+    }
     return;
   }
 
-  const durationSeconds = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
-  els.btnSalvar.disabled = true;
-  els.rankingStatus.textContent = "Salvando pontuação...";
+  const user = userData.user;
+  const profileResult = await supabase
+    .from("profiles")
+    .select("username")
+    .eq("id", user.id)
+    .maybeSingle();
 
-  // Note: quiz_attempts has a CHECK constraint: score <= total_questions.
-  // If you store points (e.g. 400) instead of raw hits (e.g. 4), either store
-  // state.correctCount in `score` or update the CHECK constraint in SQL.
+  const playerName =
+    profileResult.data?.username?.trim() ||
+    user.user_metadata?.username?.trim() ||
+    user.email?.split("@")[0] ||
+    "Jogador";
+
   const { error } = await supabase.from("quiz_attempts").insert({
     category: CONFIG.category,
     difficulty: CONFIG.difficulty,
     player_name: playerName,
+    user_id: user.id,
     score: state.correctCount,
+    points: state.score,
     total_questions: state.questions.length,
     duration_seconds: durationSeconds,
   });
 
   if (error) {
     console.error("Erro ao salvar tentativa:", error);
-    els.btnSalvar.disabled = false;
-    els.rankingStatus.textContent = `Erro ao salvar: ${error.message}`;
+    if (els.btnSalvar) els.btnSalvar.disabled = false;
+    if (els.rankingStatus) {
+      els.rankingStatus.textContent = `Erro ao salvar: ${error.message}`;
+    }
     return;
   }
 
   state.savedScore = true;
-  els.rankingStatus.textContent = "Pontuação salva no ranking!";
+  if (els.rankingStatus) {
+    els.rankingStatus.textContent = "Pontuação salva no ranking!";
+  }
 }
 
 els.btnPular.addEventListener("click", handleSkip);
