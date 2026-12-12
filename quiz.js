@@ -7,9 +7,9 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Match your DB CHECK constraints: 'css' | 'html' | 'js' | 'mix' and 'facil' | 'medio' | 'dificil'
 const CONFIG = {
-  category: "js",
-  difficulty: "facil",
-  limit: 20, // Matches "Questão 1/4" in your HTML; change to 10 or 20 as desired
+  category: "mix",
+  difficulty: "mix",
+  limit: 15,
   pointsPerQuestion: 100,
 };
 
@@ -105,8 +105,12 @@ function renderQuestion() {
   els.btnDica.disabled = false;
   els.dica.textContent = "Toque no Deninho para ver uma dica.";
 
-  // options comes back as a JS array from JSONB, or string if parsed manually
-  const options = Array.isArray(q.options) ? q.options : JSON.parse(q.options);
+  // Shuffle again in the browser to protect the order during client rendering.
+  const options = Array.isArray(q.options) ? [...q.options] : JSON.parse(q.options);
+  for (let i = options.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
   els.alternativas.innerHTML = "";
 
   options.forEach((optText, idx) => {

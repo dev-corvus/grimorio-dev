@@ -92,7 +92,7 @@ begin
             and p.proname = 'get_quiz_questions'
     loop
         execute pg_catalog.format(
-            'revoke all on function %s from public, anon, authenticated',
+            'revoke all on function %s from public, anon',
             v_function
         );
         execute pg_catalog.format(
