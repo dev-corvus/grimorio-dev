@@ -1,4 +1,7 @@
-const header = document.querySelector(".site-header");
+const activeView = document.querySelector(
+    ".pre-login-view:not([hidden]), .dashboard-view:not([hidden])"
+);
+const header = activeView?.querySelector(".site-header") ?? document.querySelector(".site-header");
 const menuToggle = header?.querySelector(".mobile-nav-toggle");
 const mainNav = header?.querySelector(".main-nav");
 

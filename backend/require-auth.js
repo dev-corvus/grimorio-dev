@@ -13,37 +13,43 @@ function showValidationError() {
   document.body.classList.remove("auth-pending");
 }
 
-export async function requireAuthenticatedUser() {
+export async function checkAuthenticatedUser() {
   if (!supabase) {
     showValidationError();
-    return false;
+    return "error";
   }
 
   const { data: sessionData, error: sessionError } =
     await supabase.auth.getSession();
   if (sessionError) {
     showValidationError();
-    return false;
+    return "error";
   }
   if (!sessionData.session) {
-    redirectToLogin();
-    return false;
+    return "unauthenticated";
   }
 
   const { data, error } = await supabase.auth.getUser();
   if (error) {
     if (error.status === 401) {
-      redirectToLogin();
+      return "unauthenticated";
     } else {
       showValidationError();
+      return "error";
     }
-    return false;
   }
   if (!data.user) {
-    redirectToLogin();
-    return false;
+    return "unauthenticated";
   }
 
   document.body.classList.remove("auth-pending");
-  return true;
+  return "authenticated";
+}
+
+export async function requireAuthenticatedUser() {
+  const authStatus = await checkAuthenticatedUser();
+  if (authStatus === "unauthenticated") {
+    redirectToLogin();
+  }
+  return authStatus === "authenticated";
 }

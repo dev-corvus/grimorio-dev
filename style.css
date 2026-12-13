@@ -1009,6 +1009,150 @@ form {
     display: none;
 }
 
+.pre-login-view {
+    --text: #dedbea;
+    --muted: #d3cede;
+    --purple: #8950c7;
+    --purple-light: #d4aff5;
+    --border: #8950c7;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #dedbea;
+    background:
+        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 20%, #fff, transparent),
+        radial-gradient(circle at 50% 40%, #3b2a5e 0%, #1a1326 60%, #0e0c14 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
+    text-align: center;
+}
+
+.pre-login-view[hidden] {
+    display: none;
+}
+
+.pre-login-content {
+    width: min(100%, 700px);
+    margin: 0 auto;
+    padding: clamp(16px, 3vh, 28px) 24px 48px;
+    flex: 1;
+}
+
+.pre-login-hero {
+    width: min(100%, 700px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.pre-login-hero h1 {
+    color: #dedbea;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.3;
+}
+
+.pre-login-hero img {
+    width: min(550px, 100%);
+    max-height: 48vh;
+    object-fit: contain;
+}
+
+.pre-login-hero .start-button {
+    width: min(100%, 320px);
+    min-height: 48px;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    background: #8950c7;
+    color: #f5efff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.pre-login-hero .start-button:hover {
+    background: #9a61d7;
+}
+
+.pre-login-hero .login-redirect {
+    margin: -12px 0 0;
+    color: var(--muted);
+}
+
+.pre-login-view :focus-visible {
+    outline: 3px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+.pre-login-view .study-section {
+    margin-top: 40px;
+}
+
+.pre-login-view .study-section h2 {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.pre-login-view .study-list {
+    display: grid;
+    gap: 24px;
+}
+
+.pre-login-view .study-card {
+    min-height: 101px;
+    padding: 17px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid var(--border);
+    border-radius: 21px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.pre-login-view a.study-card:hover {
+    background: #211d2b;
+}
+
+.pre-login-view .study-copy {
+    min-width: 0;
+    display: grid;
+    gap: 7px;
+}
+
+.pre-login-view .study-copy strong {
+    font-size: 1.05rem;
+}
+
+.pre-login-view .study-copy span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.pre-login-view .site-footer {
+    min-height: 64px;
+    padding: 18px 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #332a3c;
+    color: #d7e3ed;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.pre-login-view .site-footer p {
+    margin: 0;
+}
+
 body.auth-pending {
     visibility: hidden;
 }
@@ -1286,6 +1430,21 @@ body.is-dashboard {
 }
 
 @media (min-width: 640px) {
+    .pre-login-content {
+        padding: clamp(16px, 3vh, 28px) 32px 48px;
+    }
+
+    .pre-login-view .study-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .pre-login-view .study-card {
+        min-height: 140px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
     .dashboard-view .dashboard {
         width: min(100%, 700px);
         padding: clamp(16px, 3vh, 28px) 32px 48px;

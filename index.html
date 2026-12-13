@@ -9,15 +9,77 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css?v=4">
     <script type="module">
-        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+        import { checkAuthenticatedUser } from "./backend/require-auth.js";
 
-        if (await requireAuthenticatedUser()) {
+        const authStatus = await checkAuthenticatedUser();
+        if (authStatus === "authenticated") {
+            document.querySelector(".dashboard-view").hidden = false;
             await import("./script.js");
+        } else if (authStatus === "unauthenticated") {
+            document.querySelector(".pre-login-view").hidden = false;
+            document.body.classList.remove("auth-pending");
+        }
+        if (authStatus !== "error") {
+            await import("./nav.js");
         }
     </script>
 </head>
 <body class="is-dashboard auth-pending">
-    <div class="dashboard-view">
+    <div class="pre-login-view" hidden>
+        <header class="site-header">
+            <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="guest-main-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+                <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+                <span>Grimório Dev</span>
+            </a>
+            <nav class="main-nav" id="guest-main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="quiz.html">Quizzes</a></li>
+                    <li><a href="ranking.html">Ranking</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="planos.html">Assinatura</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="pre-login-content">
+            <section class="pre-login-hero" aria-labelledby="pre-login-title">
+                <h1 id="pre-login-title">Seja bem-vindo(a) ao</h1>
+                <img src="assets/images/logo-grimorio-dev.svg" alt="Grimório Dev">
+                <a class="start-button" href="cadastro.html">Cadastre-se</a>
+                <div class="login-redirect">
+                    <p>Ou</p>
+                    <a href="cadastro.html?mode=login">Login</a>
+                </div>
+            </section>
+
+            <section class="study-section" aria-labelledby="study-title-guest">
+                <h2 id="study-title-guest">O que vamos estudar?</h2>
+                <div class="study-list">
+                    <a class="study-card" href="quiz.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
+                        <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
+                    </a>
+                    <a class="study-card" href="ranking.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
+                        <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
+                    </a>
+                    <div class="study-card">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
+                        <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <div class="dashboard-view" hidden>
         <header class="site-header">
             <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -103,6 +165,5 @@
             <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
         </footer>
     </div>
-    <script type="module" src="./nav.js"></script>
 </body>
 </html>
