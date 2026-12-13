@@ -14,6 +14,12 @@ const CONFIG = {
 };
 
 const els = {
+  intro: document.getElementById("quiz-intro"),
+  introStatus: document.getElementById("quiz-intro-status"),
+  questionCount: document.getElementById("quiz-quantidade"),
+  maxScore: document.getElementById("quiz-pontuacao-maxima"),
+  btnStart: document.getElementById("btn-iniciar-quiz"),
+  status: document.querySelector(".quiz-status"),
   progresso: document.getElementById("quiz-progresso"),
   pontos: document.getElementById("quiz-pontos"),
   container: document.getElementById("quiz-container"),
@@ -51,7 +57,15 @@ let state = {
   savedScore: false,
 };
 
-async function loadQuestions() {
+async function loadQuestions(startImmediately = false) {
+  els.intro.hidden = false;
+  els.introStatus.textContent = "Preparando o quiz...";
+  els.btnStart.disabled = true;
+  els.status.hidden = true;
+  els.container.hidden = true;
+  els.controles.hidden = true;
+  els.resultado.hidden = true;
+
   els.pergunta.textContent = "Carregando questões...";
   els.alternativas.innerHTML = "";
   els.feedbackText.textContent = "";
@@ -61,9 +75,6 @@ async function loadQuestions() {
   els.btnEnviar.hidden = false;
   els.btnDica.disabled = true;
   els.dica.textContent = "Toque no Deninho para ver uma dica.";
-  els.resultado.hidden = true;
-  els.container.hidden = false;
-  els.controles.hidden = false;
 
   const { data, error } = await supabase.rpc("get_quiz_questions", {
     p_category: CONFIG.category,
@@ -73,13 +84,12 @@ async function loadQuestions() {
 
   if (error) {
     console.error("Erro ao buscar perguntas:", error);
-    els.pergunta.textContent = "Não foi possível carregar as questões.";
-    els.feedbackText.textContent = error.message;
+    els.introStatus.textContent = "Não foi possível carregar o quiz. Atualize a página para tentar novamente.";
     return;
   }
 
   if (!data || data.length === 0) {
-    els.pergunta.textContent = "Nenhuma questão encontrada para esse filtro.";
+    els.introStatus.textContent = "Nenhuma questão disponível no momento. Tente novamente mais tarde.";
     return;
   }
 
@@ -91,13 +101,29 @@ async function loadQuestions() {
     answered: false,
     selectedOption: null,
     selectedButton: null,
-    startedAt: Date.now(),
+    startedAt: 0,
     savedScore: false,
   };
 
+  els.questionCount.textContent = String(data.length);
+  els.maxScore.textContent = (data.length * CONFIG.pointsPerQuestion).toLocaleString("pt-BR");
+  els.introStatus.textContent = "Tudo pronto. Quando quiser, comece o quiz.";
+  els.btnStart.disabled = false;
   if (els.btnSalvar) els.btnSalvar.disabled = false;
   if (els.rankingStatus) els.rankingStatus.textContent = "";
 
+  if (startImmediately) {
+    startQuiz();
+  }
+}
+
+function startQuiz() {
+  if (state.questions.length === 0) return;
+  state.startedAt = Date.now();
+  els.intro.hidden = true;
+  els.status.hidden = false;
+  els.container.hidden = false;
+  els.controles.hidden = false;
   renderQuestion();
 }
 
@@ -322,7 +348,8 @@ els.btnPular.addEventListener("click", handleSkip);
 els.btnEnviar.addEventListener("click", handleAnswer);
 els.btnDica.addEventListener("click", showHint);
 els.btnProxima.addEventListener("click", nextStep);
-els.btnJogarNovamente.addEventListener("click", loadQuestions);
+els.btnStart.addEventListener("click", startQuiz);
+els.btnJogarNovamente.addEventListener("click", () => loadQuestions(true));
 if (els.btnSalvar) {
   els.btnSalvar.addEventListener("click", saveScore);
 }

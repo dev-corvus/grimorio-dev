@@ -7,6 +7,7 @@
     <link rel="icon" href="assets/images/deninho-favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css?v=4">
+    <link rel="stylesheet" href="quiz.css">
     <script type="module">
         import { requireAuthenticatedUser } from "./backend/require-auth.js";
 
@@ -61,21 +62,41 @@
     <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
     <script type="module" src="./nav.js"></script>
 
-    <div class="quiz-status" aria-live="polite">
+    <div class="quiz-status" aria-live="polite" hidden>
         <span id="quiz-progresso">Questão 1/4</span>
         <strong id="quiz-pontos">0 pts</strong>
     </div>
 
     <main class="quiz-main">
-        <section id="quiz-container" aria-labelledby="quiz-pergunta">
+        <section id="quiz-intro" class="quiz-intro" aria-labelledby="quiz-intro-titulo">
+            <p class="quiz-tema">HTML, CSS &amp; JavaScript</p>
+            <h1 id="quiz-intro-titulo">Pronto para testar seus conhecimentos?</h1>
+            <p class="quiz-intro-descricao">
+                Responda questões de desenvolvimento web e acompanhe sua pontuação até o resultado final.
+            </p>
+            <ul class="quiz-intro-detalhes">
+                <li><strong>Categorias:</strong> HTML, CSS e JavaScript</li>
+                <li><strong>Dificuldade:</strong> variada</li>
+                <li><strong>Questões:</strong> <span id="quiz-quantidade">até 15</span></li>
+                <li><strong>Pontuação:</strong> 100 pontos por acerto (até <span id="quiz-pontuacao-maxima">1.500</span> pontos)</li>
+                <li><strong>Tempo:</strong> sem limite</li>
+                <li><strong>Recursos:</strong> dicas e opção de pular questões</li>
+            </ul>
+            <p id="quiz-intro-status" class="quiz-intro-status" role="status" aria-live="polite">
+                Preparando o quiz...
+            </p>
+            <button type="button" id="btn-iniciar-quiz" class="quiz-start-button" disabled>Iniciar quiz</button>
+        </section>
+
+        <section id="quiz-container" aria-labelledby="quiz-pergunta" hidden>
             <p id="quiz-tema" class="quiz-tema">HTML &amp; Web</p>
             <h1 id="quiz-pergunta">Carregando questão...</h1>
 
             <div id="quiz-alternativas" class="alternativas" role="group" aria-label="Alternativas da questão">
-                <button type="button" class="bt-alt">A - Alternativa</button>
-                <button type="button" class="bt-alt">B - Alternativa</button>
-                <button type="button" class="bt-alt">C - Alternativa</button>
-                <button type="button" class="bt-alt">D - Alternativa</button>
+                <button type="button" class="bt-alt">(A) Alternativa</button>
+                <button type="button" class="bt-alt">(B) Alternativa</button>
+                <button type="button" class="bt-alt">(C) Alternativa</button>
+                <button type="button" class="bt-alt">(D) Alternativa</button>
             </div>
 
             <button type="button" id="btn-enviar" class="btn-cadastrar quiz-btn-enviar" disabled>Enviar</button>
@@ -98,7 +119,7 @@
             </div>
         </section>
 
-        <section id="quiz-controles" class="pular" aria-label="Controles da questão">
+        <section id="quiz-controles" class="pular" aria-label="Controles da questão" hidden>
             <div class="quiz-hint">
                 <button
                     type="button"

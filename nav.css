@@ -182,6 +182,7 @@ body.has-site-header {
 }
 
 .quiz-status {
+    margin: 24px 0;
     width: 100%;
     min-height: 32px;
     padding: 4px clamp(16px, 4vw, 36px);
@@ -191,6 +192,10 @@ body.has-site-header {
     gap: 12px;
     font-size: 0.95rem;
     white-space: nowrap;
+}
+
+.quiz-status[hidden] {
+    display: none;
 }
 
 .card-link {
