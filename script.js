@@ -1,7 +1,11 @@
+import { initializeProfileHeader } from "./backend/profile-header.js";
+
 const dashboardView = document.querySelector(".dashboard-view");
 const accountTrigger = document.querySelector("#account-trigger");
 const accountMenu = document.querySelector("#account-menu");
 const accountMessage = document.querySelector("#account-message");
+
+initializeProfileHeader();
 
 function setMenuOpen(isOpen) {
     accountTrigger.setAttribute("aria-expanded", String(isOpen));

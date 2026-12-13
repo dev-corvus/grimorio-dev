@@ -560,9 +560,27 @@ form {
 }
 
 .quiz-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     min-height: 24px;
     margin-top: 16px;
     font-weight: 600;
+}
+
+.quiz-feedback img {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.quiz-feedback img[hidden] {
+    display: none;
+}
+
+.quiz-feedback span {
+    min-width: 0;
 }
 
 .quiz-feedback--ok {
@@ -596,6 +614,16 @@ form {
 .quiz-btn-proxima {
     width: auto;
     min-width: 140px;
+}
+
+.quiz-navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.quiz-navigation[hidden] {
+    display: none;
 }
 
 .pular {
@@ -1228,7 +1256,13 @@ form {
     flex-direction: column;
     color: var(--text);
     color-scheme: dark;
-    background: var(--page);
+    background:
+        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 20%, #fff, transparent),
+        radial-gradient(circle at 50% 40%, #3b2a5e 0%, #1a1326 60%, #0e0c14 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
 }
 
 .dashboard-view[hidden] {
@@ -1336,7 +1370,7 @@ body.is-dashboard {
 .dashboard-view .dashboard {
     width: min(100%, 390px);
     margin: 0 auto;
-    padding: 34px 24px 68px;
+    padding: clamp(12px, 3vh, 24px) 24px 48px;
     flex: 1;
 }
 
@@ -1349,17 +1383,42 @@ body.is-dashboard {
 }
 
 .dashboard-view .welcome p {
-    margin: 14px 0 36px;
+    margin: 8px 0 16px;
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.55;
 }
 
+.dashboard-view .welcome-artwork {
+    display: block;
+    width: min(100%, 420px);
+    height: min(40vh, 320px);
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
 .dashboard-view .start-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 22%, 150px);
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 8px;
     padding: 18px 19px 20px;
     border: 1px solid var(--border);
     border-radius: 22px;
     background: radial-gradient(ellipse at top right, #29213a, var(--panel) 70%);
+}
+
+.dashboard-view .start-copy {
+    min-width: 0;
+}
+
+.dashboard-view .start-mascot {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
 }
 
 .dashboard-view .start-card h2 {
@@ -1383,6 +1442,7 @@ body.is-dashboard {
 }
 
 .dashboard-view .start-button {
+    grid-column: 1 / -1;
     min-height: 48px;
     padding: 11px 20px;
     display: flex;
@@ -1488,7 +1548,7 @@ body.is-dashboard {
 @media (min-width: 640px) {
     .dashboard-view .dashboard {
         width: min(100%, 700px);
-        padding: 52px 32px 72px;
+        padding: clamp(16px, 3vh, 28px) 32px 48px;
     }
 
     .dashboard-view .welcome h1 {
@@ -1508,6 +1568,39 @@ body.is-dashboard {
         min-height: 140px;
         flex-direction: column;
         gap: 12px;
+    }
+}
+
+@media (max-height: 500px) {
+    .dashboard-view .dashboard {
+        padding-top: 8px;
+        padding-bottom: 24px;
+    }
+
+    .dashboard-view .welcome p {
+        margin: 6px 0 10px;
+    }
+
+    .dashboard-view .welcome-artwork {
+        height: 26vh;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-view .start-button {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 419px) {
+    .dashboard-view .start-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-view .start-mascot {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+        width: clamp(100px, 38vw, 140px);
     }
 }
 

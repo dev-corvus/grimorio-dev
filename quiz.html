@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz | Grimório Dev</title>
-    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="icon" href="assets/images/deninho-favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css?v=3">
     <script type="module">
@@ -75,7 +75,13 @@
             </div>
 
             <button type="button" id="btn-enviar" class="btn-cadastrar quiz-btn-enviar" disabled>Enviar</button>
-            <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+            <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite">
+                <img id="quiz-feedback-mascot" alt="" hidden>
+                <span id="quiz-feedback-text"></span>
+            </div>
+            <div id="quiz-navigation" class="quiz-navigation" hidden>
+                <button type="button" id="btn-proxima" class="btn-cadastrar quiz-btn-proxima" hidden>Próxima</button>
+            </div>
         </section>
 
         <section id="quiz-resultado" class="quiz-resultado" hidden>
@@ -105,7 +111,6 @@
             </div>
             <div class="quiz-actions">
                 <button type="button" id="btn-pular" class="btn-pular">Pular</button>
-                <button type="button" id="btn-proxima" class="btn-cadastrar quiz-btn-proxima" hidden>Próxima</button>
             </div>
         </section>
     </main>

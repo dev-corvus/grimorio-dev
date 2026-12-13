@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17171f">
     <title>Início | Grimório Dev</title>
-    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="icon" href="assets/images/deninho-favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css?v=3">
     <script type="module">
@@ -65,26 +65,30 @@
                 <p>Pronto para desbloquear uma nova conquista hoje?</p>
             </section>
 
-            <section class="start-card" aria-labelledby="start-title">
-                <h2 id="start-title">Comece sua jornada</h2>
-                <p class="start-highlight">Seus desafios te esperam!</p>
-                <p class="start-description">Comece seus estudos e avance no seu aprendizado.</p>
-                <a class="start-button" href="quiz.html">Começar estudos</a>
-            </section>
+            <img class="welcome-artwork" src="assets/images/deninho-casting-spell.gif" alt="Grimório Dev e seu mascote Deninho">
+            <a class="start-button" href="quiz.html">Iniciar Quiz</a>
+
+            <!-- <section class="start-card" aria-labelledby="start-title">
+                <div class="start-copy">
+                    <h2 id="start-title">Comece sua jornada</h2>
+                    <p class="start-highlight">Seus desafios te esperam!</p>
+                    <p class="start-description">Comece seus estudos e avance no seu aprendizado.</p>
+                </div>
+            </section> -->
 
             <section class="study-section" aria-labelledby="study-title">
                 <h2 id="study-title">O que vamos estudar?</h2>
                 <div class="study-list">
                     <a class="study-card" href="quiz.html">
-                        <span class="study-number">01</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
                         <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
                     </a>
                     <a class="study-card" href="ranking.html">
-                        <span class="study-number">02</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
                         <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
                     </a>
                     <button class="study-card" type="button" data-message="Os materiais de estudo estarão disponíveis em breve.">
-                        <span class="study-number">03</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
                         <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
                     </button>
                 </div>

@@ -21,7 +21,9 @@ const els = {
   pergunta: document.getElementById("quiz-pergunta"),
   alternativas: document.getElementById("quiz-alternativas"),
   btnEnviar: document.getElementById("btn-enviar"),
-  feedback: document.getElementById("quiz-feedback"),
+  feedbackMascot: document.getElementById("quiz-feedback-mascot"),
+  feedbackText: document.getElementById("quiz-feedback-text"),
+  navigation: document.getElementById("quiz-navigation"),
   resultado: document.getElementById("quiz-resultado"),
   resumo: document.getElementById("resultado-resumo"),
   controles: document.getElementById("quiz-controles"),
@@ -52,7 +54,9 @@ let state = {
 async function loadQuestions() {
   els.pergunta.textContent = "Carregando questões...";
   els.alternativas.innerHTML = "";
-  els.feedback.textContent = "";
+  els.feedbackText.textContent = "";
+  els.feedbackMascot.hidden = true;
+  els.navigation.hidden = true;
   els.btnEnviar.disabled = true;
   els.btnEnviar.hidden = false;
   els.btnDica.disabled = true;
@@ -70,7 +74,7 @@ async function loadQuestions() {
   if (error) {
     console.error("Erro ao buscar perguntas:", error);
     els.pergunta.textContent = "Não foi possível carregar as questões.";
-    els.feedback.textContent = error.message;
+    els.feedbackText.textContent = error.message;
     return;
   }
 
@@ -108,10 +112,13 @@ function renderQuestion() {
   els.pontos.textContent = `${state.score} pts`;
   els.tema.textContent = `${q.category.toUpperCase()} · ${q.difficulty} · ${q.topic}`;
   els.pergunta.textContent = q.question;
-  els.feedback.textContent = "";
+  els.feedbackText.textContent = "";
+  els.feedbackMascot.hidden = true;
   els.btnEnviar.disabled = true;
   els.btnEnviar.hidden = false;
   els.btnProxima.hidden = true;
+  els.navigation.hidden = true;
+  els.controles.hidden = false;
   els.btnPular.disabled = false;
   els.btnDica.disabled = false;
   els.dica.textContent = "Toque no Deninho para ver uma dica.";
@@ -190,6 +197,7 @@ function handleAnswer() {
   state.answered = true;
   els.btnPular.disabled = true;
   els.btnEnviar.hidden = true;
+  els.controles.hidden = true;
 
   const q = state.questions[state.currentIndex];
   const allButtons = els.alternativas.querySelectorAll("button.bt-alt");
@@ -202,12 +210,18 @@ function handleAnswer() {
     state.correctCount += 1;
     els.pontos.textContent = `${state.score} pts`;
     state.selectedButton.classList.add("bt-alt--correta");
-    els.feedback.textContent = `Correto! ${q.explanation}`;
+    els.feedbackText.textContent = `Correto! ${q.explanation}`;
+    els.feedbackMascot.src = "assets/images/deninho-thumbs-up.png";
+    els.feedbackMascot.alt = "Deninho comemorando o acerto";
   } else {
     state.selectedButton.classList.add("bt-alt--errada");
-    els.feedback.textContent = `Incorreto (resposta certa: ${q.correct_answer}). ${q.explanation}`;
+    els.feedbackText.textContent = `Incorreto (resposta certa: ${q.correct_answer}). ${q.explanation}`;
+    els.feedbackMascot.src = "assets/images/deninho-thumbs-down.png";
+    els.feedbackMascot.alt = "Deninho indicando uma resposta incorreta";
   }
 
+  els.feedbackMascot.hidden = false;
+  els.navigation.hidden = false;
   els.btnProxima.hidden = false;
   els.btnProxima.textContent =
     state.currentIndex + 1 === state.questions.length ? "Ver resultado" : "Próxima";
@@ -217,11 +231,14 @@ function handleSkip() {
   if (state.answered) return;
   state.answered = true;
   els.btnPular.disabled = true;
+  els.controles.hidden = true;
 
   const q = state.questions[state.currentIndex];
   els.alternativas.querySelectorAll("button.bt-alt").forEach((b) => (b.disabled = true));
   els.btnEnviar.hidden = true;
-  els.feedback.textContent = `Questão pulada. Resposta certa: ${q.correct_answer} — ${q.explanation}`;
+  els.feedbackText.textContent = `Questão pulada. Resposta certa: ${q.correct_answer} — ${q.explanation}`;
+  els.feedbackMascot.hidden = true;
+  els.navigation.hidden = false;
   els.btnProxima.hidden = false;
   els.btnProxima.textContent =
     state.currentIndex + 1 === state.questions.length ? "Ver resultado" : "Próxima";

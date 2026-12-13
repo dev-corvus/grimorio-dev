@@ -1,4 +1,8 @@
 import { supabase } from "./backend/supabaseClient.js";
+import {
+    applyProfileHeader,
+    getCachedProfileHeader,
+} from "./backend/profile-header.js";
 
 const accountTrigger = document.querySelector("#account-trigger");
 const accountMenu = document.querySelector("#account-menu");
@@ -33,17 +37,7 @@ function renderAvatar(url, username) {
     avatarFallback.hidden = Boolean(url);
     avatarPreview.hidden = !url;
     if (url) avatarPreview.src = url;
-    accountTrigger.replaceChildren();
-    if (url) {
-        const image = document.createElement("img");
-        image.src = url;
-        image.alt = "";
-        accountTrigger.append(image);
-        accountTrigger.classList.add("account-trigger--photo");
-    } else {
-        accountTrigger.textContent = (username || "U").slice(0, 1).toUpperCase();
-        accountTrigger.classList.remove("account-trigger--photo");
-    }
+    applyProfileHeader({ username, avatar_url: url || "" }, currentUser);
 }
 
 function renderTechStack() {
@@ -225,6 +219,7 @@ async function loadProfile() {
         return;
     }
     currentUser = userData.user;
+    applyProfileHeader(getCachedProfileHeader(currentUser.id), currentUser);
 
     const { data: profile, error } = await supabase
         .from("profiles")
@@ -239,6 +234,7 @@ async function loadProfile() {
 
     const username = profile?.username || currentUser.user_metadata?.username || "";
     avatarUrl = profile?.avatar_url || "";
+    applyProfileHeader(profile || {}, currentUser);
     techStack = Array.isArray(profile?.tech_stack) ? [...profile.tech_stack] : [];
     document.querySelector("#profile-username").value = username;
     document.querySelector("#profile-study-work").value = profile?.study_work || "";
