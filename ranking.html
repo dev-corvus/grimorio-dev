@@ -6,7 +6,7 @@
     <title>Ranking | Grimório Dev</title>
     <link rel="icon" href="assets/images/deninho-favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css?v=3">
+    <link rel="stylesheet" href="nav.css?v=4">
     <script type="module">
         import { requireAuthenticatedUser } from "./backend/require-auth.js";
 
@@ -17,11 +17,14 @@
 </head>
 <body class="has-site-header auth-pending">
     <header class="site-header topo">
+        <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
         <a class="brand" href="index.html" aria-label="Grimório Dev - início">
             <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
             <span>Grimório Dev</span>
         </a>
-        <nav class="main-nav" aria-label="Navegação principal">
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
             <ul>
                 <li><a href="quiz.html">Quizzes</a></li>
                 <li><a href="ranking.html" aria-current="page">Ranking</a></li>
@@ -55,6 +58,7 @@
         </div>
     </header>
     <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+    <script type="module" src="./nav.js"></script>
 
     <main class="pagina">
         <h1 class="titulo">Ranking</h1>
