@@ -39,3 +39,12 @@ document.querySelector(".study-list").addEventListener("click", (event) => {
         accountMessage.textContent = studyButton.dataset.message;
     }
 });
+
+// Atualiza ano dinamicamente rodapé
+
+const thisYear = document.querySelector("#this-year");
+
+const date = new Date();
+const year = date.getFullYear();
+
+thisYear.textContent = year;
