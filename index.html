@@ -5,26 +5,91 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17171f">
     <title>Início | Grimório Dev</title>
-    <link rel="icon" href="assets/images/favicon.svg">
+    <link rel="icon" href="assets/images/deninho-favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css?v=2">
+    <link rel="stylesheet" href="nav.css?v=4">
     <script type="module">
-        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+        import { checkAuthenticatedUser } from "./backend/require-auth.js";
 
-        if (await requireAuthenticatedUser()) {
+        const authStatus = await checkAuthenticatedUser();
+        if (authStatus === "authenticated") {
+            document.querySelector(".dashboard-view").hidden = false;
             await import("./script.js");
+        } else if (authStatus === "unauthenticated") {
+            document.querySelector(".pre-login-view").hidden = false;
+            document.body.classList.remove("auth-pending");
+        }
+        if (authStatus !== "error") {
+            await import("./nav.js");
         }
     </script>
 </head>
 <body class="is-dashboard auth-pending">
-    <div class="dashboard-view">
+    <div class="pre-login-view" hidden>
         <header class="site-header">
+            <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="guest-main-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+                <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+                <span>Grimório Dev</span>
+            </a>
+            <nav class="main-nav" id="guest-main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="quiz.html">Quizzes</a></li>
+                    <li><a href="ranking.html">Ranking</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="planos.html">Assinatura</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="pre-login-content">
+            <section class="pre-login-hero" aria-labelledby="pre-login-title">
+                <h1 id="pre-login-title">Seja bem-vindo(a) ao</h1>
+                <img src="assets/images/logo-grimorio-dev.svg" alt="Grimório Dev">
+                <a class="start-button" href="cadastro.html">Cadastre-se</a>
+                <div class="login-redirect">
+                    <p>Ou</p>
+                    <a href="cadastro.html?mode=login">Login</a>
+                </div>
+            </section>
+
+            <section class="study-section" aria-labelledby="study-title-guest">
+                <h2 id="study-title-guest">O que vamos estudar?</h2>
+                <div class="study-list">
+                    <a class="study-card" href="quiz.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
+                        <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
+                    </a>
+                    <a class="study-card" href="ranking.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
+                        <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
+                    </a>
+                    <div class="study-card">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
+                        <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <div class="dashboard-view" hidden>
+        <header class="site-header">
+            <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
             <a class="brand" href="index.html" aria-label="Grimório Dev - início">
                 <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
                 <span>Grimório Dev</span>
             </a>
 
-            <nav class="main-nav" aria-label="Navegação principal">
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
                 <ul>
                     <li><a href="quiz.html">Quizzes</a></li>
                     <li><a href="ranking.html">Ranking</a></li>
@@ -43,10 +108,10 @@
                     aria-controls="account-menu"
                 >U</button>
                 <nav class="account-menu" id="account-menu" aria-label="Menu da conta">
-                    <button class="menu-item" type="button" data-message="A página do seu perfil estará disponível em breve.">
+                    <a class="menu-item" href="profile.html">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
                         <span>Meu Perfil</span>
-                    </button>
+                    </a>
                     <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
                         <span>Configurações</span>
@@ -65,26 +130,30 @@
                 <p>Pronto para desbloquear uma nova conquista hoje?</p>
             </section>
 
-            <section class="start-card" aria-labelledby="start-title">
-                <h2 id="start-title">Comece sua jornada</h2>
-                <p class="start-highlight">Seus desafios te esperam!</p>
-                <p class="start-description">Comece seus estudos e avance no seu aprendizado.</p>
-                <a class="start-button" href="quiz.html">Começar estudos</a>
-            </section>
+            <img class="welcome-artwork" src="assets/images/deninho-casting-spell.gif" alt="Grimório Dev e seu mascote Deninho">
+            <a class="start-button" href="quiz.html">Iniciar Quiz</a>
+
+            <!-- <section class="start-card" aria-labelledby="start-title">
+                <div class="start-copy">
+                    <h2 id="start-title">Comece sua jornada</h2>
+                    <p class="start-highlight">Seus desafios te esperam!</p>
+                    <p class="start-description">Comece seus estudos e avance no seu aprendizado.</p>
+                </div>
+            </section> -->
 
             <section class="study-section" aria-labelledby="study-title">
                 <h2 id="study-title">O que vamos estudar?</h2>
                 <div class="study-list">
                     <a class="study-card" href="quiz.html">
-                        <span class="study-number">01</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
                         <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
                     </a>
                     <a class="study-card" href="ranking.html">
-                        <span class="study-number">02</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
                         <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
                     </a>
                     <button class="study-card" type="button" data-message="Os materiais de estudo estarão disponíveis em breve.">
-                        <span class="study-number">03</span>
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
                         <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
                     </button>
                 </div>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Grimório Dev - Financeiro & Planos</title>
+    <link rel="icon" href="assets/images/deninho-favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -15,12 +16,15 @@
   </head>
   <body class="has-site-header">
     <header class="site-header">
+      <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
       <a class="brand" href="index.html" aria-label="Grimório Dev - início">
         <img src="assets/images/logo-circle-grimorio-dev.svg" alt="" />
         <span>Grimório Dev</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
         <ul>
           <li><a href="quiz.html">Quizzes</a></li>
           <li><a href="ranking.html">Ranking</a></li>
@@ -41,18 +45,14 @@
           U
         </button>
         <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
-          <button
-            class="menu-item"
-            type="button"
-            data-message="A página do seu perfil estará disponível em breve."
-          >
+          <a class="menu-item" href="profile.html">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"
               />
             </svg>
             <span>Meu Perfil</span>
-          </button>
+          </a>
           <button
             class="menu-item"
             type="button"
@@ -225,4 +225,5 @@
   </body>
 
   <script type="module" src="./script.js"></script>
+  <script type="module" src="./nav.js"></script>
 </html>

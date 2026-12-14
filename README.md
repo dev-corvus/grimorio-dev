@@ -118,6 +118,13 @@ Apply the `20261203000300_quiz_question_hints.sql` migration with `supabase db p
 It adds a nullable `hint` column to `public.quiz_questions`. Enter a hint for each
 question in Supabase; the quiz loads it when the Deninho hint button is clicked.
 
+## Profile setup
+
+Run `supabase db push` to apply the profile migration. It adds public profile fields,
+creates the `profile-avatars` storage bucket, and includes the profile details in the
+authenticated ranking response. E-mail addresses and passwords remain managed by
+Supabase Auth and are not exposed in the ranking.
+
 ## <span style="display: flex; gap: 8px;"><img src="./assets/images/icons/book-icon.png"> 7. Reflection & Retrospective
 
 This section turns a generic project into a compelling case study.
