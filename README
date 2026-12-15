@@ -1,196 +1,158 @@
-# 📖 Grimório Dev
+<p align="center">
+  <a href="https://www.figma.com/design/RDQjro76rHCHRuB0rXhTfd/Grim%C3%B3rio-Dev?node-id=0-1&p=f"><img src="https://shields.io/badge/figma-link-purple?logo=figma&logoColor=white" alt="Figma" /></a>
+  <a href="https://dev-corvus.github.io/grimorio-dev"><img src="https://img.shields.io/badge/github_pages-deploy-blue?logo=github&logoColor=white" alt="GitHub Pages" /></a>
+</p>
 
-\<p align="center"> \<img src="assets/images/logo-grimorio-dev.svg" alt="Logo Grimório Dev" width="200"> \</p>
+<div align="center">  
+  <img src="https://shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=fff" alt="HTML" />
+  <img src="https://shields.io/badge/CSS-639?logo=css&logoColor=fff" alt="CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-yellow?logo=javascript&logoColor=fff" />
+</div>
 
-\<p align="center"> \*\*Transformando aprendizado em conquistas!\*\* \</p>
-
-\<p align="center"> Projeto desenvolvido durante o programa Transforme-se. \</p>
+<div align="center">
+  <br>
+  <img src="./assets/images/icons/transforme-se-logo.png" alt="Transforme-se" height="50" valign="middle">
+  <br>
+  <br>
+  <a href="https://proa.org.br"><img src="./assets/images/icons/proa-logo.png" alt="Instituto PROA" height="24" valign="middle" /></a>&nbsp;&nbsp;<a href="https://serasaexperian.com.br"><img src="assets/images/icons/serasa-logo.png" alt="Serasa Experian" height="24" valign="middle" /></a>
+</div>
 
 ---
 
-## 📌 1. Sobre o projeto
+\<p align="center"> \<img src="./assets/images/logo-circle-grimorio-dev.svg" alt="Logo Grimório Dev" width="60" /> \</p>
 
-O **Grimório Dev** é uma plataforma educacional desenvolvida por estudantes do programa **Transforme-se**, com o apoio do Instituto PROA e da Serasa Experian.
+# Grimório Dev
 
-O projeto tem como objetivo tornar o aprendizado de programação mais acessível, organizado e dinâmico, oferecendo um ambiente que incentiva a prática constante, a autonomia e o desenvolvimento de habilidades tecnológicas.
+O **Grimório Dev** é uma plataforma educacional desenvolvida para auxiliar estudantes do programa Transforme-se em sua jornada de aprendizado na programação.
 
-A plataforma reúne recursos de estudo, quizzes interativos, acompanhamento de desempenho e elementos de gamificação, proporcionando uma experiência de aprendizado mais envolvente para estudantes iniciantes em tecnologia.
+A plataforma reúne materiais de estudo, exercícios, quizzes, acompanhamento de desempenho e recursos de organização, proporcionando uma experiência de aprendizagem mais acessível, interativa e organizada.
 
-## 🎯 2. Objetivo
+**Transforme-se | Instituto PROA | Serasa Experian**
 
-Criar uma plataforma que facilite a jornada de aprendizado em programação, ajudando estudantes a organizar seus estudos, praticar conhecimentos e acompanhar sua evolução.
+---
 
-## 🖥️ 3. Prévia visual
+## \<img src="./assets/images/icons/image-icon.png" width="24" /> 2. Visualização do projeto
 
-A seguir, algumas imagens que apresentam a interface do Grimório Dev em diferentes dispositivos.
+\<p align="center">
+&#x20; \<em>Figura 1: Visualização da plataforma em computadores.\</em>
+\</p>
 
-**Figura 1 – Visualização da plataforma em computadores**
+\<p align="center">
+&#x20; \<img src="./assets/images/focus-states-mobile-recording.gif" width="48%" alt="Prévia responsiva para dispositivos móveis" />
+\</p>
 
-**Figura 2 – Visualização responsiva em dispositivos móveis**
+\<p align="center">
+&#x20; \<em>Figura 2: Versão responsiva para dispositivos móveis, demonstrando os estados de foco.\</em>
+\</p>
 
-## 👥 4. Equipe – Squad 2
+## <span style="display: flex; gap: 8px;"><img src="./assets/images/icons/person-icon.png"> Equipe - Squad 2
 
-| Integrante        | Papel                        | LinkedIn                         | GitHub                       |
-| ----------------- | ---------------------------- | -------------------------------- | ---------------------------- |
-| Alex Furukawa     | Product Owner / Dev Frontend | [LinkedIn](LINK_ALEX_LINKEDIN)   | [GitHub](LINK_ALEX_GITHUB)   |
-| Davi Henrique     | Scrum Master / Dev Frontend  | [LinkedIn](LINK_DAVI_LINKEDIN)   | [GitHub](LINK_DAVI_GITHUB)   |
-| Isabel dos Santos | UX/UI                        | [LinkedIn](LINK_ISABEL_LINKEDIN) | [GitHub](LINK_ISABEL_GITHUB) |
-| Kauê Batista      | Dev Frontend                 | —                                | [GitHub](LINK_KAUE_GITHUB)   |
-| Leila Cristina    | Dev Frontend                 | —                                | [GitHub](LINK_LEILA_GITHUB)  |
+| Nome              |           Papel            |                                                                                Linkedin                                                                                 |                                                                                                                      GitHub |
+| :---------------- | :------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------: |
+| Alex Furukawa     | Product Owner/Dev Frontend |                   [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](linkedin.com/in/lexkawa/)                    |     [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/dev-corvus/) |
+| Davi Henrique     |        Dev Frontend        | [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/davi-henrique-cordeiro-571029408/) |       [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/Davihsc18) |
+| Isabel dos Santos |           UX/UI            |        [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/isabelsantosneves/)         | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/IsabelSantosDev) |
+| Kauê Batista      |        Dev Frontend        |                                                                                    -                                                                                    |   [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/kauebatista72) |
+| Leila Cristina    |        Dev Frontend        |                                                                                    -                                                                                    |  [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/spheressong-wq) |
+| Nicolly Menezes   |           UX/UI            |                                                                                    -                                                                                    |                                                                                                                           - |
+| Riyan Querino     | Scrum Master/Dev Frontend  |                                                                                    -                                                                                    |    [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/phantera-ark) |
 
-_Os links devem ser substituídos pelos endereços reais dos perfis dos integrantes._
+## <span style="display: flex; gap: 8px;"><img src="./assets/images/icons/feature-icon.png"> Features
 
-## ✨ 5. Funcionalidades e características
+---
 
-### Estrutura semântica
+## \<img src="./assets/images/icons/feature-icon.png" width="24" /> 3. Funcionalidades
 
-Desenvolvimento utilizando elementos semânticos nativos do HTML5, como `header`, `nav`, `main`, `section`, `article` e `footer`, além de atributos ARIA para melhorar a acessibilidade e a organização do conteúdo.
+- **Estrutura semântica:** utilização de elementos HTML5, como `header`, `nav`, `main`, `section`, `article` e `footer`, além de atributos ARIA para melhorar a acessibilidade.
+- **Layout responsivo:** utilização de CSS Flexbox e media queries para adaptar a plataforma a celulares, tablets e computadores.
+- **Identidade visual:** paleta de cores, tipografia e variáveis CSS próprias para manter a consistência visual.
+- **Materiais de estudo:** conteúdos de apoio para facilitar o aprendizado.
+- **Quizzes interativos:** exercícios para testar e reforçar os conhecimentos.
+- **Acompanhamento de desempenho:** recursos para visualizar resultados e progresso.
+- **Ranking:** classificação dos estudantes para incentivar a participação.
+- **Perfis:** personalização das informações e imagens dos usuários.
+- **Mascote Deninho:** personagem que acompanha os estudantes e oferece dicas durante os quizzes.
 
-### Layout responsivo
+---
 
-Implementação de layouts flexíveis utilizando CSS Flexbox e Media Queries, permitindo a adaptação da interface para celulares, tablets e computadores.
+## \<img src="./assets/images/icons/wrench-icon.png" width="24" /> 4. Ferramentas e tecnologias
 
-### Estilização e identidade visual
+| Categoria                         | Ferramentas                                                                                                  |
+| :-------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| **Estrutura e semântica**         | HTML5, elementos semânticos e atributos ARIA                                                                 |
+| **Estilização e layout**          | CSS3, Flexbox, variáveis CSS, media queries e estados de foco                                                |
+| **Programação**                   | JavaScript                                                                                                   |
+| **Design e recursos visuais**     | [Figma](https://www.figma.com/design/RDQjro76rHCHRuB0rXhTfd/Grim%C3%B3rio-Dev?node-id=0-1&p=f), Google Fonts |
+| **Banco de dados e autenticação** | Supabase                                                                                                     |
+| **Versionamento e colaboração**   | [Git e GitHub](https://github.com/dev-corvus)                                                                |
+| **Editor de código**              | Visual Studio Code                                                                                           |
+| **Hospedagem**                    | [GitHub Pages](https://dev-corvus.github.io/grimorio-dev)                                                    |
 
-Desenvolvimento de uma identidade visual própria, com paleta de cores e tipografia padronizadas, utilizando variáveis CSS para facilitar a manutenção e a consistência dos estilos.
+---
 
-### Recursos adicionais
-
-- Estados de foco personalizados utilizando CSS.
-- Animações e efeitos visuais.
-- Elementos interativos para melhorar a experiência do usuário.
-- Interface adaptável a diferentes tamanhos de tela.
-
-## 🛠️ 6. Ferramentas e tecnologias
-
-| Categoria                     | Ferramentas / Tecnologias                                  |
-| ----------------------------- | ---------------------------------------------------------- |
-| Estrutura e semântica         | HTML5, elementos semânticos e atributos ARIA               |
-| Estilização e layout          | CSS3, Flexbox, variáveis CSS, Media Queries e Focus States |
-| Interatividade                | JavaScript                                                 |
-| Design e recursos visuais     | Figma e Google Fonts                                       |
-| Versionamento e colaboração   | Git e GitHub                                               |
-| Editor de código              | Visual Studio Code                                         |
-| Banco de dados e autenticação | Supabase                                                   |
-| Hospedagem                    | GitHub Pages                                               |
-
-## 📂 7. Estrutura do projeto
+## \<img src="./assets/images/icons/folder-icon.png" width="24" /> 5. Estrutura do projeto
 
 ```text
-GrimorioDev/
-│
+Grimorio-Dev/
 ├── assets/
-│   └── images/
-│       ├── icons/
-│       ├── equipe/
-│       ├── favicon.svg
-│       ├── logo-grimorio-dev.svg
-│       └── logo-circle-grimorio-dev.svg
-│
+│   ├── images/
+│   │   └── icons/
 ├── backend/
-│   ├── require-auth.js
-│   └── supabaseClient.js
-│
-├── supabase/
-│   ├── functions/
-│   │   └── login/
-│   └── migrations/
-│
 ├── index.html
-├── sobre.html
-├── cadastro.html
-├── quiz.html
-├── ranking.html
-├── planos.html
-│
 ├── style.css
-├── nav.css
 ├── script.js
-│
 └── README.md
 ```
 
-_Estrutura ilustrativa dos principais diretórios e arquivos do projeto._
+---
 
-## 🔐 8. Configurações do Supabase
+## 6. Configurações do Supabase
 
-### 8.1 Configuração de login
+### Configuração do login
 
-O formulário de login aceita tanto endereço de e-mail quanto nome de usuário (_username_).
+O formulário de login permite que o estudante entre utilizando seu e-mail ou nome de usuário.
 
-A resolução do nome de usuário acontece exclusivamente na Edge Function de login, utilizando um cliente com chave de serviço (_service-role_) no servidor. Essa chave nunca é disponibilizada no frontend.
+A identificação por nome de usuário acontece exclusivamente na função Edge do Supabase, utilizando uma chave de serviço no servidor. Essa chave não é disponibilizada no código do front-end.
 
-**Aplicação da migração:**
-
-Execute:
+Para aplicar as migrações do banco de dados, execute:
 
 ```bash
 supabase db push
 ```
 
-Essa migração cria:
-
-- Uma estrutura de armazenamento de limites de tentativas com acesso restrito.
-- Um gatilho (_trigger_) que registra os nomes de usuário de novos cadastros na tabela `public.profiles`, utilizando letras minúsculas.
-- A configuração necessária para a resolução de nomes de usuário.
-
-A migração não altera as políticas RLS da tabela `public.profiles`.
-
-**Implantação da Edge Function:**
-
-Execute:
+Em seguida, publique a função de login:
 
 ```bash
 supabase functions deploy login
 ```
 
-A função desativa intencionalmente a verificação JWT do gateway, permitindo que usuários não autenticados realizem o login. A própria função executa a verificação das credenciais e o controle de tentativas.
-
-**Configuração das origens permitidas:**
-
-Configure a variável `LOGIN_ALLOWED_ORIGINS` com uma lista de origens autorizadas, separadas por vírgulas.
-
-Exemplo:
+Configure a variável `LOGIN_ALLOWED_ORIGINS` com os endereços autorizados:
 
 ```bash
 supabase secrets set LOGIN_ALLOWED_ORIGINS="https://grimorio-dev.vercel.app,https://dev-corvus.github.io,http://localhost:5500,http://127.0.0.1:5500"
 ```
 
-A origem de produção deve corresponder exatamente ao endereço utilizado para hospedar o projeto. O desenvolvimento local fica limitado às origens `localhost` e `127.0.0.1` configuradas.
+O endereço de produção deve corresponder ao domínio utilizado para hospedar o projeto.
 
-**Verificação das credenciais:**
+Confira também se a URL e a chave pública do Supabase em `backend/supabaseClient.js` pertencem ao mesmo projeto da função Edge.
 
-Confirme se a URL do projeto Supabase e a chave publicável (_publishable_) ou anônima (_anon_) configuradas em `backend/supabaseClient.js` pertencem ao mesmo projeto em que a Edge Function está implantada.
+A migração considera que `public.profiles` possui as colunas `id` e `username`, e que `id` referencia `auth.users.id`.
 
-**Requisitos da tabela de perfis:**
+O sistema possui limites de tentativas de login: 10 tentativas por identificador e 50 por endereço IP em uma janela de 15 minutos. As mensagens de erro para credenciais inválidas são iguais.
 
-A migração pressupõe que `public.profiles` possua as colunas `id` e `username`, sendo que `id` referencia `auth.users.id`.
+### Configuração das dicas dos quizzes
 
-Para permitir o login com nome de usuário, os perfis devem possuir um `username` em letras minúsculas. A migração prepara esse processo para novos cadastros.
-
-**Limites de tentativas:**
-
-- 10 tentativas por identificador.
-- 50 tentativas por endereço IP do cliente.
-- Janela de controle de 15 minutos.
-
-As respostas para credenciais inválidas são intencionalmente iguais, evitando revelar se determinado e-mail ou nome de usuário está cadastrado.
-
-### 8.2 Configuração de dicas dos quizzes
-
-Para habilitar as dicas das questões, aplique a migração:
+Aplique a migração utilizando:
 
 ```bash
 supabase db push
 ```
 
-A migração `20261203000300_quiz_question_hints.sql` adiciona uma coluna `hint` (opcional) à tabela `public.quiz_questions`.
+A migração `20261203000300_quiz_question_hints.sql` adiciona uma coluna opcional chamada `hint` à tabela `public.quiz_questions`.
 
-Após a aplicação, cadastre uma dica para cada questão diretamente no Supabase.
+Depois, cadastre as dicas de cada questão diretamente no Supabase. Elas serão exibidas quando o estudante clicar no botão de dicas do mascote Deninho.
 
-O quiz carrega essa informação quando o usuário clica no botão de dicas do Deninho, nosso mascote.
-
-### 8.3 Configuração dos perfis
+### Configuração dos perfis
 
 Execute:
 
@@ -198,84 +160,57 @@ Execute:
 supabase db push
 ```
 
-A migração de perfis realiza as seguintes alterações:
+Essa migração adiciona campos públicos aos perfis, cria o armazenamento `profile-avatars` para as imagens dos usuários e disponibiliza os dados dos perfis na classificação autenticada.
 
-- Adiciona campos públicos à tabela de perfis.
-- Cria o bucket `profile-avatars` no armazenamento (_Storage_) para as imagens dos perfis.
-- Inclui os detalhes dos perfis na resposta autenticada do ranking.
-
-Os endereços de e-mail e as senhas continuam sendo gerenciados pelo Supabase Auth e não são expostos no ranking.
-
-## 📚 9. Reflexão e retrospectiva
-
-O desenvolvimento do Grimório Dev proporcionou uma experiência prática de aprendizado, colaboração e aplicação de conhecimentos técnicos.
-
-### O que aprendemos
-
-**Conhecimentos técnicos e ferramentas:**
-
-Durante o projeto, tivemos contato com diferentes propriedades e recursos de HTML, CSS e desenvolvimento de interfaces:
-
-- `nth-child`: seleção de elementos com base em sua posição.
-- `object-fit: cover`: ajuste de imagens dentro de seus contêineres.
-- `clamp()`: definição de valores responsivos.
-- `@keyframes`: criação de animações personalizadas.
-- `animate.css`: utilização de animações CSS.
-- `:focus-visible` e `:focus-within`: personalização dos estados de foco.
-- `display: block`: controle da apresentação dos elementos.
-- `position: relative` e `position: absolute`: posicionamento de elementos.
-- `scroll-behavior: smooth`: navegação com rolagem suave.
-
-**Processos e organização:**
-
-Também evoluímos na maneira de trabalhar em equipe e organizar o desenvolvimento:
-
-- Melhor organização dos commits.
-- Divisão das alterações em funcionalidades menores.
-- Utilização de mensagens de commit mais claras.
-- Melhor direcionamento das alterações para arquivos específicos.
-- Colaboração e organização das tarefas durante as etapas do projeto.
-
-### O que faríamos diferente
-
-**Arquitetura e planejamento:**
-
-- Planejar melhor a responsividade, revisando o uso de `clamp()` e os limites de caracteres.
-- Organizar as classes CSS desde o início do desenvolvimento, evitando agrupamentos tardios.
-- Definir as variáveis CSS antes de começar a estilização.
-- Refinar o protótipo no Figma antes de iniciar a implementação.
-
-**Abordagens alternativas:**
-
-- Utilizar `nth-child()` para alternar as cores de fundo das seções.
-- Planejar melhor a estrutura visual antes de iniciar a codificação.
-- Melhorar a organização e a reutilização dos estilos.
-
-### Próximas melhorias
-
-Para futuras versões, consideramos implementar:
-
-- Cards personalizados para apresentar descrições dos projetos.
-- Opção para alternar entre os idiomas inglês, espanhol e alemão.
-- Menu hambúrguer para melhorar a navegação em dispositivos móveis.
-- Novos recursos para aprimorar a experiência de aprendizado.
-
-## 💜 10. Agradecimentos
-
-Agradecemos às instituições envolvidas e aos instrutores que contribuíram para nossa formação e para o desenvolvimento deste projeto.
-
-**Instituto PROA e Serasa Experian:** pelo apoio e pela oportunidade de aprendizado proporcionada pelo programa Transforme-se.
-
-**Mago da Silva (Denis):** pela inspiração na criação do universo mágico do Grimório Dev e de nosso mascote, Deninho.
-
-**Grazi Ribeiro:** instrutora de projetos, pelas orientações e aulas desenvolvidas no formato de sprints, contribuindo para nossa organização e evolução durante o projeto.
+Os e-mails e as senhas continuam sendo gerenciados pelo Supabase Auth e não são exibidos na classificação.
 
 ---
 
-\<p align="center">
-&#x20; Desenvolvido com dedicação pela equipe Squad 2 – Grimório Dev.
-\</p>
+## \<img src="./assets/images/icons/book-icon.png" width="24" /> 7. Reflexão e retrospectiva
 
-\<p align="center">
-&#x20; © 2026 Grimório Dev. Todos os direitos reservados.
-\</p>
+### O que aprendemos
+
+**Conhecimentos técnicos:**
+
+Durante o desenvolvimento, aprendemos e utilizamos diferentes recursos de HTML, CSS e JavaScript:
+
+- `nth-child()`: seleção de elementos conforme sua posição.
+- `object-fit: cover`: ajuste de imagens dentro de seus contêineres.
+- `clamp()`: definição de valores responsivos.
+- **Animações CSS:** utilização de `@keyframes` e [Animate.css](https://animate.style/).
+- **Estados de foco:** utilização de `focus-visible` e `focus-within`.
+- **Display block:** organização e comportamento dos elementos.
+- **Position:** utilização de `relative` e `absolute`.
+- `scroll-behavior: smooth`: implementação de rolagem suave.
+
+**Processos e organização:**
+
+Melhoramos a organização dos commits, dividindo funcionalidades em alterações menores, utilizando nomes mais claros e direcionando as modificações para arquivos específicos.
+
+### O que faríamos diferente
+
+**Planejamento e desenvolvimento:**
+
+- Revisar melhor os valores de `clamp()` e os limites de caracteres para garantir a responsividade.
+- Organizar os grupos de classes CSS desde o início.
+- Utilizar `nth-child()` para alternar as cores de fundo das seções.
+- Refinar o protótipo no Figma antes de iniciar a programação.
+- Definir as variáveis CSS antes de desenvolver os estilos.
+
+### Melhorias futuras
+
+- Criar cartões com descrições dos projetos.
+- Adicionar opções de tradução para inglês, espanhol e alemão.
+- Implementar um menu hambúrguer para dispositivos móveis.
+
+---
+
+## \<img src="./assets/images/icons/bookmark-icon.png" width="24" /> 8. Agradecimentos
+
+Agradecemos às instituições envolvidas e aos instrutores que contribuíram para o desenvolvimento do projeto.
+
+- **Serasa Experian e Instituto PROA:** pelo desenvolvimento e apoio ao programa educacional Transforme-se.
+- **Mago da Silva (Denis):** pela inspiração na criação do conceito do Grimório e do nosso mascote Deninho.
+- **Grazi Ribeiro:** pelas orientações durante as aulas de projeto, desenvolvidas no formato de sprints.
+
+Agradecemos a todos que fizeram parte dessa jornada de aprendizado e desenvolvimento.
