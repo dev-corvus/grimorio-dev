@@ -1,108 +1,88 @@
 # 📖 Grimório Dev
 
-\<p align="center">
-&#x20; \<img src="assets/images/logo-grimorio-dev.svg" alt="Logo Grimório Dev" width="180">
-\</p>
+\<p align="center"> \<img src="assets/images/logo-grimorio-dev.svg" alt="Logo Grimório Dev" width="200"> \</p>
 
-\<p align="center"> \*\*Conectando esforço, gamificação e aprendizado.\*\* \</p>
+\<p align="center"> \*\*Transformando aprendizado em conquistas!\*\* \</p>
 
-\<p align="center"> Projeto desenvolvido pelo Squad 2 no programa Transforme-se. \</p>
+\<p align="center"> Projeto desenvolvido durante o programa Transforme-se. \</p>
 
 ---
 
-## 1. Sobre o projeto
+## 📌 1. Sobre o projeto
 
-O **Grimório Dev** é uma plataforma educacional desenvolvida por estudantes do programa **Transforme-se**, uma iniciativa do Instituto PROA em parceria com a Serasa Experian.
+O **Grimório Dev** é uma plataforma educacional desenvolvida por estudantes do programa **Transforme-se**, com o apoio do Instituto PROA e da Serasa Experian.
 
-O projeto nasceu com o propósito de tornar o aprendizado de programação mais acessível, organizado e motivador, oferecendo um ambiente onde estudantes possam desenvolver conhecimentos, praticar habilidades e acompanhar sua evolução.
+O projeto tem como objetivo tornar o aprendizado de programação mais acessível, organizado e dinâmico, oferecendo um ambiente que incentiva a prática constante, a autonomia e o desenvolvimento de habilidades tecnológicas.
 
-Inspirado no universo da magia e da programação, o Grimório Dev combina recursos educacionais e gamificação para transformar a rotina de estudos em uma jornada de descobertas e conquistas.
+A plataforma reúne recursos de estudo, quizzes interativos, acompanhamento de desempenho e elementos de gamificação, proporcionando uma experiência de aprendizado mais envolvente para estudantes iniciantes em tecnologia.
 
-## 2. Visualização do projeto
+## 🎯 2. Objetivo
 
-A plataforma foi desenvolvida para proporcionar uma experiência intuitiva e responsiva, adaptando sua interface para diferentes tamanhos de tela.
+Criar uma plataforma que facilite a jornada de aprendizado em programação, ajudando estudantes a organizar seus estudos, praticar conhecimentos e acompanhar sua evolução.
 
-### Prévia para desktop
+## 🖥️ 3. Prévia visual
 
-\<p align="center"> \<img src="CAMINHO_DA_IMAGEM_DESKTOP" alt="Visualização do Grimório Dev em desktop" width="85%"> \</p>
+A seguir, algumas imagens que apresentam a interface do Grimório Dev em diferentes dispositivos.
 
-_Figura 1: Visualização da plataforma em dispositivos desktop._
+**Figura 1 – Visualização da plataforma em computadores**
 
-### Prévia para dispositivos móveis
+**Figura 2 – Visualização responsiva em dispositivos móveis**
 
-\<p align="center">
-&#x20; \<img src="CAMINHO_DA_IMAGEM_MOBILE" alt="Visualização responsiva do Grimório Dev em dispositivos móveis" width="45%">
-\</p>
+## 👥 4. Equipe – Squad 2
 
-_Figura 2: Interface responsiva em dispositivos móveis._
-
-**Links do projeto:**
-
-- Figma: [Acessar protótipo](LINK_DO_FIGMA)
-- GitHub: [Acessar repositório](LINK_DO_GITHUB)
-- Aplicação: [Acessar plataforma](LINK_DA_APLICACAO)
-
-## 3. Equipe — Squad 2
-
-O Grimório Dev foi desenvolvido por uma equipe multidisciplinar, com integrantes responsáveis pelas áreas de desenvolvimento, experiência do usuário e organização do projeto.
-
-| Nome              | Papel                        | LinkedIn                         | GitHub                       |
+| Integrante        | Papel                        | LinkedIn                         | GitHub                       |
 | ----------------- | ---------------------------- | -------------------------------- | ---------------------------- |
 | Alex Furukawa     | Product Owner / Dev Frontend | [LinkedIn](LINK_ALEX_LINKEDIN)   | [GitHub](LINK_ALEX_GITHUB)   |
-| Davi Henrique     | Dev Frontend                 | [LinkedIn](LINK_DAVI_LINKEDIN)   | [GitHub](LINK_DAVI_GITHUB)   |
+| Davi Henrique     | Scrum Master / Dev Frontend  | [LinkedIn](LINK_DAVI_LINKEDIN)   | [GitHub](LINK_DAVI_GITHUB)   |
 | Isabel dos Santos | UX/UI                        | [LinkedIn](LINK_ISABEL_LINKEDIN) | [GitHub](LINK_ISABEL_GITHUB) |
-| Kauê Batista      | Dev Frontend                 | -                                | [GitHub](LINK_KAUE_GITHUB)   |
-| Leila Cristina    | Dev Frontend                 | -                                | [GitHub](LINK_LEILA_GITHUB)  |
-| Nicolly Menezes   | UX/UI                        | -                                | -                            |
-| Riyan Querino     | Scrum Master / Dev Frontend  | -                                | [GitHub](LINK_RIYAN_GITHUB)  |
+| Kauê Batista      | Dev Frontend                 | —                                | [GitHub](LINK_KAUE_GITHUB)   |
+| Leila Cristina    | Dev Frontend                 | —                                | [GitHub](LINK_LEILA_GITHUB)  |
 
-## 4. Funcionalidades
+_Os links devem ser substituídos pelos endereços reais dos perfis dos integrantes._
 
-### Estrutura e acessibilidade
+## ✨ 5. Funcionalidades e características
 
-- **HTML semântico:** utilização de elementos nativos do HTML5, como `header`, `nav`, `main`, `section`, `article` e `footer`, para organizar o conteúdo.
-- **Acessibilidade:** aplicação de atributos ARIA e estados de foco para facilitar a navegação e melhorar a experiência dos usuários.
-- **Interface responsiva:** adaptação do layout para celulares, tablets e computadores.
+### Estrutura semântica
 
-### Experiência visual
+Desenvolvimento utilizando elementos semânticos nativos do HTML5, como `header`, `nav`, `main`, `section`, `article` e `footer`, além de atributos ARIA para melhorar a acessibilidade e a organização do conteúdo.
 
-- **Identidade visual:** paleta de cores e elementos gráficos próprios, inspirados no universo mágico e tecnológico.
-- **CSS organizado:** utilização de variáveis personalizadas, Flexbox e Media Queries.
-- **Animações:** aplicação de transições e animações para tornar a navegação mais dinâmica.
+### Layout responsivo
 
-### Recursos da plataforma
+Implementação de layouts flexíveis utilizando CSS Flexbox e Media Queries, permitindo a adaptação da interface para celulares, tablets e computadores.
 
-- **Cadastro e autenticação:** criação de contas e acesso à plataforma.
-- **Login por e-mail ou nome de usuário:** autenticação integrada ao Supabase.
-- **Quizzes interativos:** perguntas para testar e reforçar conhecimentos.
-- **Dicas do Deninho:** dicas associadas às questões dos quizzes.
-- **Ranking:** acompanhamento da pontuação dos usuários.
-- **Perfil do usuário:** gerenciamento de informações e avatar.
-- **Dashboard:** acesso centralizado aos recursos da plataforma.
-- **Assinaturas:** estrutura de planos e recursos disponíveis.
+### Estilização e identidade visual
 
-## 5. Ferramentas e tecnologias
+Desenvolvimento de uma identidade visual própria, com paleta de cores e tipografia padronizadas, utilizando variáveis CSS para facilitar a manutenção e a consistência dos estilos.
 
-| Categoria                     | Ferramentas / Tecnologias                    |
-| ----------------------------- | -------------------------------------------- |
-| Estrutura e semântica         | HTML5                                        |
-| Estilização e layout          | CSS3, Flexbox, CSS Variables e Media Queries |
-| Programação                   | JavaScript                                   |
-| Design e prototipação         | Figma, Google Fonts                          |
-| Banco de dados e autenticação | Supabase                                     |
-| Versionamento e colaboração   | Git e GitHub                                 |
-| Editor de código              | Visual Studio Code                           |
-| Publicação                    | GitHub Pages                                 |
+### Recursos adicionais
 
-## 6. Estrutura do projeto
+- Estados de foco personalizados utilizando CSS.
+- Animações e efeitos visuais.
+- Elementos interativos para melhorar a experiência do usuário.
+- Interface adaptável a diferentes tamanhos de tela.
+
+## 🛠️ 6. Ferramentas e tecnologias
+
+| Categoria                     | Ferramentas / Tecnologias                                  |
+| ----------------------------- | ---------------------------------------------------------- |
+| Estrutura e semântica         | HTML5, elementos semânticos e atributos ARIA               |
+| Estilização e layout          | CSS3, Flexbox, variáveis CSS, Media Queries e Focus States |
+| Interatividade                | JavaScript                                                 |
+| Design e recursos visuais     | Figma e Google Fonts                                       |
+| Versionamento e colaboração   | Git e GitHub                                               |
+| Editor de código              | Visual Studio Code                                         |
+| Banco de dados e autenticação | Supabase                                                   |
+| Hospedagem                    | GitHub Pages                                               |
+
+## 📂 7. Estrutura do projeto
 
 ```text
 GrimorioDev/
 │
 ├── assets/
 │   └── images/
-│       ├── equipe/
 │       ├── icons/
+│       ├── equipe/
 │       ├── favicon.svg
 │       ├── logo-grimorio-dev.svg
 │       └── logo-circle-grimorio-dev.svg
@@ -132,35 +112,15 @@ GrimorioDev/
 
 _Estrutura ilustrativa dos principais diretórios e arquivos do projeto._
 
-## 7. Configuração e execução
+## 🔐 8. Configurações do Supabase
 
-### Executando o projeto localmente
+### 8.1 Configuração de login
 
-1. Clone o repositório:
+O formulário de login aceita tanto endereço de e-mail quanto nome de usuário (_username_).
 
-```bash
-git clone URL_DO_REPOSITORIO
-```
+A resolução do nome de usuário acontece exclusivamente na Edge Function de login, utilizando um cliente com chave de serviço (_service-role_) no servidor. Essa chave nunca é disponibilizada no frontend.
 
-2. Acesse a pasta:
-
-```bash
-cd GrimorioDev
-```
-
-3. Abra o projeto no Visual Studio Code.
-
-4. Configure a conexão com o Supabase em `backend/supabaseClient.js`, utilizando a URL e a chave pública (publishable/anon) do projeto correto.
-
-5. Execute a aplicação utilizando a extensão Live Server ou outro servidor local compatível.
-
-### Configuração do login com Supabase
-
-O formulário de login aceita endereço de e-mail ou nome de usuário.
-
-A resolução do nome de usuário acontece exclusivamente na Edge Function de login, utilizando um cliente com permissões administrativas no servidor. A chave `service_role` nunca deve ser disponibilizada no frontend.
-
-**1. Aplicar as migrations**
+**Aplicação da migração:**
 
 Execute:
 
@@ -168,68 +128,69 @@ Execute:
 supabase db push
 ```
 
-A migration de login cria:
+Essa migração cria:
 
 - Uma estrutura de armazenamento de limites de tentativas com acesso restrito.
-- Um trigger que registra os nomes de usuário dos novos cadastros na tabela `public.profiles`, utilizando letras minúsculas.
+- Um gatilho (_trigger_) que registra os nomes de usuário de novos cadastros na tabela `public.profiles`, utilizando letras minúsculas.
+- A configuração necessária para a resolução de nomes de usuário.
 
-As políticas de RLS existentes em `public.profiles` não são alteradas por essa migration.
+A migração não altera as políticas RLS da tabela `public.profiles`.
 
-**2. Publicar a Edge Function**
+**Implantação da Edge Function:**
+
+Execute:
 
 ```bash
 supabase functions deploy login
 ```
 
-A função desabilita intencionalmente a verificação JWT do gateway para permitir que usuários não autenticados realizem login. A própria função realiza a verificação das credenciais e o controle de tentativas.
+A função desativa intencionalmente a verificação JWT do gateway, permitindo que usuários não autenticados realizem o login. A própria função executa a verificação das credenciais e o controle de tentativas.
 
-**3. Configurar as origens permitidas**
+**Configuração das origens permitidas:**
 
-Configure a variável `LOGIN_ALLOWED_ORIGINS` com uma lista de origens autorizadas:
+Configure a variável `LOGIN_ALLOWED_ORIGINS` com uma lista de origens autorizadas, separadas por vírgulas.
+
+Exemplo:
 
 ```bash
 supabase secrets set LOGIN_ALLOWED_ORIGINS="https://grimorio-dev.vercel.app,https://dev-corvus.github.io,http://localhost:5500,http://127.0.0.1:5500"
 ```
 
-A origem de produção precisa corresponder ao endereço em que a aplicação está hospedada. O desenvolvimento local fica limitado às origens localhost configuradas.
+A origem de produção deve corresponder exatamente ao endereço utilizado para hospedar o projeto. O desenvolvimento local fica limitado às origens `localhost` e `127.0.0.1` configuradas.
 
-**4. Conferir a conexão**
+**Verificação das credenciais:**
 
-Verifique se a URL e a chave pública configuradas em `backend/supabaseClient.js` pertencem ao mesmo projeto Supabase utilizado pela Edge Function.
+Confirme se a URL do projeto Supabase e a chave publicável (_publishable_) ou anônima (_anon_) configuradas em `backend/supabaseClient.js` pertencem ao mesmo projeto em que a Edge Function está implantada.
 
-**5. Requisitos da tabela de perfis**
+**Requisitos da tabela de perfis:**
 
-A migration pressupõe que `public.profiles` possua as colunas `id` e `username`, sendo que `id` referencia `auth.users.id`.
+A migração pressupõe que `public.profiles` possua as colunas `id` e `username`, sendo que `id` referencia `auth.users.id`.
 
-O login por nome de usuário depende de um nome armazenado em letras minúsculas. A migration prepara esse comportamento para novos cadastros.
+Para permitir o login com nome de usuário, os perfis devem possuir um `username` em letras minúsculas. A migração prepara esse processo para novos cadastros.
 
-**6. Limites de tentativas**
-
-O sistema aplica os seguintes limites:
+**Limites de tentativas:**
 
 - 10 tentativas por identificador.
-- 50 tentativas por endereço IP.
+- 50 tentativas por endereço IP do cliente.
 - Janela de controle de 15 minutos.
 
 As respostas para credenciais inválidas são intencionalmente iguais, evitando revelar se determinado e-mail ou nome de usuário está cadastrado.
 
-### Configuração das dicas dos quizzes
+### 8.2 Configuração de dicas dos quizzes
 
-Para habilitar as dicas das questões:
-
-1. Aplique a migration `20261203000300_quiz_question_hints.sql`:
+Para habilitar as dicas das questões, aplique a migração:
 
 ```bash
 supabase db push
 ```
 
-2. A migration adiciona uma coluna `hint`, que aceita valores nulos, à tabela `public.quiz_questions`.
+A migração `20261203000300_quiz_question_hints.sql` adiciona uma coluna `hint` (opcional) à tabela `public.quiz_questions`.
 
-3. Cadastre uma dica para cada questão diretamente no Supabase.
+Após a aplicação, cadastre uma dica para cada questão diretamente no Supabase.
 
-4. O quiz carrega a dica quando o usuário aciona o botão de ajuda do Deninho.
+O quiz carrega essa informação quando o usuário clica no botão de dicas do Deninho, nosso mascote.
 
-### Configuração dos perfis
+### 8.3 Configuração dos perfis
 
 Execute:
 
@@ -237,84 +198,84 @@ Execute:
 supabase db push
 ```
 
-A migration de perfis:
+A migração de perfis realiza as seguintes alterações:
 
-- Adiciona campos públicos de perfil.
-- Cria o bucket de armazenamento `profile-avatars`.
+- Adiciona campos públicos à tabela de perfis.
+- Cria o bucket `profile-avatars` no armazenamento (_Storage_) para as imagens dos perfis.
 - Inclui os detalhes dos perfis na resposta autenticada do ranking.
 
 Os endereços de e-mail e as senhas continuam sendo gerenciados pelo Supabase Auth e não são expostos no ranking.
 
-## 8. Reflexão e retrospectiva
+## 📚 9. Reflexão e retrospectiva
 
-O desenvolvimento do Grimório Dev proporcionou uma experiência prática de colaboração, organização e aplicação de conhecimentos em desenvolvimento web.
+O desenvolvimento do Grimório Dev proporcionou uma experiência prática de aprendizado, colaboração e aplicação de conhecimentos técnicos.
 
 ### O que aprendemos
 
-**Conhecimentos técnicos e desenvolvimento:**
+**Conhecimentos técnicos e ferramentas:**
 
-Durante o projeto, trabalhamos e aprofundamos conhecimentos em:
+Durante o projeto, tivemos contato com diferentes propriedades e recursos de HTML, CSS e desenvolvimento de interfaces:
 
 - `nth-child`: seleção de elementos com base em sua posição.
 - `object-fit: cover`: ajuste de imagens dentro de seus contêineres.
-- `clamp()`: criação de dimensões responsivas.
-- Animações CSS: utilização de `@keyframes` e Animate.css.
-- Estados de foco: utilização de `:focus-visible` e `:focus-within`.
+- `clamp()`: definição de valores responsivos.
+- `@keyframes`: criação de animações personalizadas.
+- `animate.css`: utilização de animações CSS.
+- `:focus-visible` e `:focus-within`: personalização dos estados de foco.
 - `display: block`: controle da apresentação dos elementos.
 - `position: relative` e `position: absolute`: posicionamento de elementos.
-- `scroll-behavior`: comportamento da rolagem.
-- Responsividade: adaptação dos componentes para diferentes dispositivos.
-- Supabase: integração de autenticação, banco de dados, Edge Functions e armazenamento.
+- `scroll-behavior: smooth`: navegação com rolagem suave.
 
 **Processos e organização:**
 
-Também evoluímos na forma de trabalhar em equipe:
+Também evoluímos na maneira de trabalhar em equipe e organizar o desenvolvimento:
 
-- Commits menores e mais organizados.
-- Mensagens de commit mais claras.
-- Melhor identificação dos arquivos alterados.
-- Divisão de tarefas e colaboração utilizando Git e GitHub.
+- Melhor organização dos commits.
+- Divisão das alterações em funcionalidades menores.
+- Utilização de mensagens de commit mais claras.
+- Melhor direcionamento das alterações para arquivos específicos.
+- Colaboração e organização das tarefas durante as etapas do projeto.
 
 ### O que faríamos diferente
 
 **Arquitetura e planejamento:**
 
-- Planejar melhor os limites de responsividade, considerando o uso de `clamp()` e o comprimento dos textos.
-- Organizar as classes CSS desde o início, evitando concentrar agrupamentos somente no final do desenvolvimento.
-- Definir as variáveis CSS antes de iniciar a estilização das páginas.
+- Planejar melhor a responsividade, revisando o uso de `clamp()` e os limites de caracteres.
+- Organizar as classes CSS desde o início do desenvolvimento, evitando agrupamentos tardios.
+- Definir as variáveis CSS antes de começar a estilização.
+- Refinar o protótipo no Figma antes de iniciar a implementação.
 
-**Design e desenvolvimento:**
+**Abordagens alternativas:**
 
-- Refinar o protótipo no Figma antes de começar a implementação.
-- Planejar melhor as cores alternadas entre as seções utilizando seletores como `nth-child`.
-- Estabelecer antecipadamente os padrões de espaçamento, cores e tipografia.
+- Utilizar `nth-child()` para alternar as cores de fundo das seções.
+- Planejar melhor a estrutura visual antes de iniciar a codificação.
+- Melhorar a organização e a reutilização dos estilos.
 
 ### Próximas melhorias
 
-Para futuras versões, planejamos considerar:
+Para futuras versões, consideramos implementar:
 
-- Cards de apresentação com descrições mais completas dos projetos.
-- Alternância de idiomas, incluindo inglês, espanhol e alemão.
+- Cards personalizados para apresentar descrições dos projetos.
+- Opção para alternar entre os idiomas inglês, espanhol e alemão.
 - Menu hambúrguer para melhorar a navegação em dispositivos móveis.
-- Expansão dos materiais de estudo e recursos educacionais.
-- Melhorias contínuas na experiência dos usuários.
+- Novos recursos para aprimorar a experiência de aprendizado.
 
-## 9. Agradecimentos
+## 💜 10. Agradecimentos
 
-Agradecemos às instituições envolvidas no programa Transforme-se e aos profissionais que contribuíram para nossa formação e para o desenvolvimento deste projeto.
+Agradecemos às instituições envolvidas e aos instrutores que contribuíram para nossa formação e para o desenvolvimento deste projeto.
 
-**Instituto PROA e Serasa Experian:** pelo apoio e pela oportunidade de aprendizado e desenvolvimento profissional.
+**Instituto PROA e Serasa Experian:** pelo apoio e pela oportunidade de aprendizado proporcionada pelo programa Transforme-se.
 
-**Mago da Silva (Denis):** pela inspiração na criação do Grimório e do nosso mascote, Deninho.
+**Mago da Silva (Denis):** pela inspiração na criação do universo mágico do Grimório Dev e de nosso mascote, Deninho.
 
-**Grazi Ribeiro:** instrutora de projetos, pelas orientações e pelo acompanhamento das atividades desenvolvidas no formato de sprints.
+**Grazi Ribeiro:** instrutora de projetos, pelas orientações e aulas desenvolvidas no formato de sprints, contribuindo para nossa organização e evolução durante o projeto.
 
 ---
 
 \<p align="center">
-&#x20; Desenvolvido com dedicação pelo Squad 2.
+&#x20; Desenvolvido com dedicação pela equipe Squad 2 – Grimório Dev.
 \</p>
 
-\<p align="center"> \*\*Grimório Dev — Aprender, praticar e evoluir!\*\* \</p>
-
-\<p align="center"> © 2026 Grimório Dev. \</p>
+\<p align="center">
+&#x20; © 2026 Grimório Dev. Todos os direitos reservados.
+\</p>
