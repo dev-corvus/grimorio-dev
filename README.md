@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="./frontend/assets/images/logo-grimorio-dev.svg" alt="Banner do Grimório Dev" width="100%">
-</p>
-
-<p align="center">
   <a href="https://www.figma.com/design/RDQjro76rHCHRuB0rXhTfd/Grim%C3%B3rio-Dev?node-id=0-1&p=f"><img src="https://shields.io/badge/figma-protótipo-purple?logo=figma&logoColor=white" alt="Figma"></a>
   <a href="https://grimorio-dev.vercel.app/"><img src="https://img.shields.io/badge/vercel-deploy-green?logo=vercel&logoColor=white" alt="Vercel"></a>
 </p>
@@ -22,6 +18,10 @@
   <a href="https://serasaexperian.com.br"><img src="./frontend/assets/images/icons/serasa-logo.png" alt="Serasa Experian" height="24"></a>
 </p>
 
+<p align="center">
+  <img src="./frontend/assets/images/logo-grimorio-dev.svg" alt="Banner do Grimório Dev" width="50%">
+</p>
+
 
 O **Grimório Dev** é uma plataforma educacional criada por estudantes do programa **Transforme-se**, iniciativa do Instituto PROA em parceria com a Serasa Experian.
 
@@ -29,14 +29,16 @@ Inspirado no universo da magia e da programação, o projeto combina estudo, pr�
 
 ## <img src="./frontend/assets/images/icons/image-icon.png" alt="" height="22"> Prévia do projeto
 
-<p align="center">
-  <img src="./frontend/assets/images/grimorio-dev-landing-page-preview.gif" alt="Prévia da página inicial" width="100%">
-</p>
-
-<p align="center">
-  <img src="./frontend/assets/images/grimorio-dev-quiz-preview.png" alt="Prévia da página de quiz" width="100%">
-  &nbsp;
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="./frontend/assets/images/grimorio-dev-landing-page-preview.gif" alt="Prévia da página inicial" height="300">
+    </td>
+    <td align="center">
+      <img src="./frontend/assets/images/grimorio-dev-quiz-preview.png" alt="Prévia da página de quiz" height="300">
+    </td>
+  </tr>
+</table>
 
 ## <img src="./frontend/assets/images/icons/feature-icon.png" alt="" height="22"> Funcionalidades
 
