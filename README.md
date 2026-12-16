@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.figma.com/design/RDQjro76rHCHRuB0rXhTfd/Grim%C3%B3rio-Dev?node-id=0-1&p=f"><img src="https://shields.io/badge/figma-projeto-purple?logo=figma&logoColor=white" alt="Figma"></a>
-  <a href="https://dev-corvus.github.io/grimorio-dev"><img src="https://img.shields.io/badge/github_pages-acesso-green?logo=github&logoColor=white" alt="GitHub Pages"></a>
+  <a href="https://www.figma.com/design/RDQjro76rHCHRuB0rXhTfd/Grim%C3%B3rio-Dev?node-id=0-1&p=f"><img src="https://shields.io/badge/figma-protótipo-purple?logo=figma&logoColor=white" alt="Figma"></a>
+  <a href="https://grimorio-dev.vercel.app/"><img src="https://img.shields.io/badge/vercel-deploy-green?logo=vercel&logoColor=white" alt="Vercel"></a>
 </p>
 
 <div align="center">  
@@ -52,7 +52,7 @@ Inspirado no universo da magia e da programação, o projeto combina estudo, pr�
 | :--- | :--- |
 | Interface | HTML5, CSS3 e JavaScript |
 | Backend e autenticação | Supabase, Edge Functions e PostgreSQL |
-| Hospedagem | GitHub Pages |
+| Hospedagem | Vercel |
 | Design | Figma e Google Fonts |
 | Colaboração | Git, GitHub e Visual Studio Code |
 
