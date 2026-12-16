@@ -1,219 +1,169 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Grimório Dev - Cadastro</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="container">
-      <!-- Logotipo pequeno no topo -->
-      <header class="top-logo">
-        <img
-          src="assets/images/logo-circle-grimorio-dev.svg"
-          alt="Grimório Dev Ícone"
-        />
-      </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17171f">
+    <title>Início | Grimório Dev</title>
+    <link rel="icon" href="assets/images/deninho-favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css?v=4">
+    <script type="module">
+        import { checkAuthenticatedUser } from "./backend/require-auth.js";
 
-      <!-- Seção Principal / Banner -->
-      <main class="content">
-        <div class="hero-brand">
-          <img
-            src="assets/images/logo-grimorio-dev.svg"
-            alt="Mago Grimório Dev"
-            class="mago-img"
-          />
-        </div>
+        const authStatus = await checkAuthenticatedUser();
+        if (authStatus === "authenticated") {
+            document.querySelector(".dashboard-view").hidden = false;
+            await import("./script.js");
+        } else if (authStatus === "unauthenticated") {
+            document.querySelector(".pre-login-view").hidden = false;
+            document.body.classList.remove("auth-pending");
+        }
+        if (authStatus !== "error") {
+            await import("./nav.js");
+        }
+    </script>
+</head>
+<body class="is-dashboard auth-pending">
+    <div class="pre-login-view" hidden>
+        <header class="site-header">
+            <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="guest-main-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+                <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+                <span>Grimório Dev</span>
+            </a>
+            <nav class="main-nav" id="guest-main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="quiz.html">Quizzes</a></li>
+                    <li><a href="ranking.html">Ranking</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="planos.html">Assinatura</a></li>
+                </ul>
+            </nav>
+        </header>
 
-        <p class="subtitle">
-          Transforme sua rotina de estudos em conquistas reais.
-        </p>
-        <p class="description">
-          Quizzes, materiais de apoio e acompanhamento de<br />
-          desempenho em uma plataforma feita para impulsionar o<br />
-          seu futuro no Transforme-se.
-        </p>
+        <main class="pre-login-content">
+            <section class="pre-login-hero" aria-labelledby="pre-login-title">
+                <h1 id="pre-login-title">Seja bem-vindo(a) ao</h1>
+                <img src="assets/images/logo-grimorio-dev.svg" alt="Grimório Dev">
+                <a class="start-button" href="cadastro.html">Cadastre-se</a>
+                <div class="login-redirect">
+                    <p>Ou</p>
+                    <a href="cadastro.html?mode=login">Login</a>
+                </div>
+            </section>
 
-        <h2>Junte-se a nós gratuitamente!</h2>
+            <section class="study-section" aria-labelledby="study-title-guest">
+                <h2 id="study-title-guest">O que vamos estudar?</h2>
+                <div class="study-list">
+                    <a class="study-card" href="quiz.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
+                        <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
+                    </a>
+                    <a class="study-card" href="ranking.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
+                        <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
+                    </a>
+                    <div class="study-card">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
+                        <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-        <!-- Formulário -->
-        <form>
-          <div class="input-group">
-            <label for="username">Nome de Usuário:</label>
-            <input type="text" id="username" maxlength="16" />
-            <span class="counter">0/16</span>
-          </div>
-
-          <div class="input-group">
-            <label for="email">E-mail:</label>
-            <input type="email" id="email" />
-          </div>
-
-          <div class="input-group">
-            <label for="senha">Senha:</label>
-            <input type="password" id="senha" />
-            <span class="helper">8+ caracteres</span>
-          </div>
-
-          <button type="submit" class="btn-cadastrar">Cadastre-se</button>
-        </form>
-
-        <div class="login-redirect">
-          <p>Ou</p>
-          <a href="#">Login</a>
-        </div>
-
-        <section class="features-section">
-          <h2>O que nossa plataforma oferece?</h2>
-
-          <p class="section-intro">
-            Estudantes do <strong>Transforme-se</strong> estão construindo o
-            futuro da tecnologia.<br />
-            <strong>Engajamento consistente</strong> com a eficácia da
-            gamificação em estimular sua motivação.
-          </p>
-
-          <!-- Lista de Alunos -->
-          <div class="students-list">
-            <div class="student-card">
-              <div class="avatar"></div>
-              <div class="student-info">
-                <span class="student-name">"Aluno 1"</span>
-                <p>Aumentou sua participação de 0% para 70%</p>
-              </div>
-            </div>
-
-            <div class="student-card">
-              <div class="avatar"></div>
-              <div class="student-info">
-                <span class="student-name">"Aluno 2"</span>
-                <p>Aumentou sua participação de 30% para 100%!</p>
-              </div>
-            </div>
-
-            <div class="student-card">
-              <div class="avatar"></div>
-              <div class="student-info">
-                <span class="student-name">"Aluno 3"</span>
-                <p>Aumentou sua participação de 20% para 90%</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards de Recursos -->
-          <div class="resource-cards">
-            <div class="card">
-              <div class="card-icon">?</div>
-              <div class="card-content">
-                <h3>Quizzes Interativos</h3>
-                <p>Pratique com testes dinâmicos e fixe o conteúdo</p>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">📖</div>
-              <div class="card-content">
-                <h3>Materiais de Estudo</h3>
-                <p>Acesse resumos e conteúdos complementares</p>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">//</div>
-              <div class="card-content">
-                <h3>Veja seu Desempenho</h3>
-                <p>Monitore sua evolução e ache pontos de melhoria</p>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">//</div>
-              <div class="card-content">
-                <h3>Sistema de Ranking</h3>
-                <p>Acompanhe sua posição e mantenha a motivação</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="transformation-section">
-          <h2>A Transformação na Prática</h2>
-
-          <p class="transformation-intro">
-            <strong>A nossa proposta</strong> transforma a forma como os
-            estudantes do <strong>Transforme-se</strong> aprendem, evoluem e se
-            preparam para o futuro:
-          </p>
-
-          <!-- Cards Enumerados -->
-          <div class="step-cards">
-            <div class="step-card">
-              <div class="step-number">1</div>
-              <div class="step-content">
-                <h3>De dúvidas soltas para respostas claras:</h3>
-                <p>
-                  Os estudantes conseguem identificar facilmente as suas
-                  principais dificuldades através do sistema de quizzes e testes
-                  práticos.
-                </p>
-              </div>
-            </div>
-
-            <div class="step-card">
-              <div class="step-number">2</div>
-              <div class="step-content">
-                <h3>De estudos sem rumo para acompanhamento contínuo:</h3>
-                <p>
-                  Acompanhamento em tempo real da evolução e do progresso
-                  individual ao longo do curso.
-                </p>
-              </div>
-            </div>
-
-            <div class="step-card">
-              <div class="step-number">3</div>
-              <div class="step-content">
-                <h3>De dependência para autonomia:</h3>
-                <p>
-                  Construção de hábitos de estudo independentes, no seu próprio
-                  ritmo, com organização e clareza.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Rodapé Interno -->
-          <footer class="footer-section">
-            <div class="footer-logo">
-              <img
-                src="assets/images/logo-circle-grimorio-dev.svg"
-                alt="Grimório Dev Ícone"
-              />
-            </div>
-
-            <h2>O Grimório Dev é o seu aliado.</h2>
-            <p class="footer-call">
-              <strong>Junte-se a nós</strong>, explore a plataforma e
-              <strong>transforme o seu aprendizado</strong> em uma verdadeira
-              aventura!
-            </p>
-
-            <p class="copyright">
-              &copy; 2026 Grimório Dev. Todos os direitos reservados
-            </p>
-
-            <div class="credits">
-              <p class="platform-by">Plataforma por</p>
-              <h3>Squad 2</h3>
-              <p class="students-group">
-                Alunos no grupo:<br />
-                <span>Nicolly, Alex, Riyan, Isabel, Davi, Leila, Kauê</span>
-              </p>
-            </div>
-          </footer>
-        </section>
-      </main>
+        <footer class="site-footer">
+            <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+        </footer>
     </div>
-  </body>
+
+    <div class="dashboard-view" hidden>
+        <header class="site-header">
+            <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+                <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+                <span>Grimório Dev</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="quiz.html">Quizzes</a></li>
+                    <li><a href="ranking.html">Ranking</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="planos.html">Assinatura</a></li>
+                </ul>
+            </nav>
+
+            <div class="account nav-trailing">
+                <button
+                    class="account-trigger"
+                    id="account-trigger"
+                    type="button"
+                    aria-label="Abrir menu da conta de Usuário"
+                    aria-expanded="true"
+                    aria-controls="account-menu"
+                >U</button>
+                <nav class="account-menu" id="account-menu" aria-label="Menu da conta">
+                    <a class="menu-item" href="profile.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                        <span>Meu Perfil</span>
+                    </a>
+                    <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+                        <span>Configurações</span>
+                    </button>
+                    <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+                        <span>Sair</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="welcome" aria-labelledby="welcome-title">
+                <h1 id="welcome-title">Olá, <span>Usuário</span>!</h1>
+                <p>Pronto para desbloquear uma nova conquista hoje?</p>
+            </section>
+
+            <img class="welcome-artwork" src="assets/images/deninho-casting-spell.gif" alt="Grimório Dev e seu mascote Deninho">
+            <a class="start-button" href="quiz.html">Iniciar Quiz</a>
+
+            <!-- <section class="start-card" aria-labelledby="start-title">
+                <div class="start-copy">
+                    <h2 id="start-title">Comece sua jornada</h2>
+                    <p class="start-highlight">Seus desafios te esperam!</p>
+                    <p class="start-description">Comece seus estudos e avance no seu aprendizado.</p>
+                </div>
+            </section> -->
+
+            <section class="study-section" aria-labelledby="study-title">
+                <h2 id="study-title">O que vamos estudar?</h2>
+                <div class="study-list">
+                    <a class="study-card" href="quiz.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/annotation-question.svg" alt=""></span>
+                        <span class="study-copy"><strong>Quiz</strong><span>Teste seus conhecimentos</span></span>
+                    </a>
+                    <a class="study-card" href="ranking.html">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/trophy-alt.svg" alt=""></span>
+                        <span class="study-copy"><strong>Ranking</strong><span>Compare suas conquistas</span></span>
+                    </a>
+                    <button class="study-card" type="button" data-message="Os materiais de estudo estarão disponíveis em breve.">
+                        <span class="card-icon" aria-hidden="true"><img src="assets/images/icons/file-code.svg" alt=""></span>
+                        <span class="study-copy"><strong>Materiais</strong><span>Veja os conteúdos</span></span>
+                    </button>
+                </div>
+            </section>
+            <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+</body>
 </html>

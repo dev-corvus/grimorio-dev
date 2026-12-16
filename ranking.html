@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking | Grimório Dev</title>
+    <link rel="icon" href="assets/images/deninho-favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css?v=4">
+    <script type="module">
+        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+
+        if (await requireAuthenticatedUser()) {
+            await import("./script.js");
+        }
+    </script>
+</head>
+<body class="has-site-header auth-pending">
+    <header class="site-header topo">
+        <button class="mobile-nav-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="brand" href="index.html" aria-label="Grimório Dev - início">
+            <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+            <span>Grimório Dev</span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+            <ul>
+                <li><a href="quiz.html">Quizzes</a></li>
+                <li><a href="ranking.html" aria-current="page">Ranking</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="planos.html">Assinatura</a></li>
+            </ul>
+        </nav>
+        <div class="account nav-trailing">
+            <button
+                class="account-trigger"
+                id="account-trigger"
+                type="button"
+                aria-label="Abrir menu da conta de Usuário"
+                aria-expanded="false"
+                aria-controls="account-menu"
+            >U</button>
+            <nav class="account-menu" id="account-menu" aria-label="Menu da conta" hidden>
+                <a class="menu-item" href="profile.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                    <span>Meu Perfil</span>
+                </a>
+                <button class="menu-item" type="button" data-message="As configurações da conta estarão disponíveis em breve.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.4 13 .03-.99-.03-.99 2.1-1.64-2-3.46-2.48 1a7.8 7.8 0 0 0-1.7-.99L14.94 3h-4l-.38 2.93c-.61.24-1.18.57-1.7.99l-2.48-1-2 3.46 2.1 1.64-.03.99.03.99-2.1 1.64 2 3.46 2.48-1c.52.42 1.09.75 1.7.99l.38 2.93h4l.38-2.93c.61-.24 1.18-.57 1.7-.99l2.48 1 2-3.46L19.4 13ZM12.94 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+                    <span>Configurações</span>
+                </button>
+                <a class="menu-item" id="logout-link" href="cadastro.html?mode=login">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
+    <script type="module" src="./nav.js"></script>
+
+    <main class="pagina">
+        <h1 class="titulo">Ranking</h1>
+
+        <section class="podio" aria-label="Três primeiros colocados">
+            <div class="podio__item podio__item--2" data-podium-position="2">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+                <span class="podio__pontos"></span>
+            </div>
+            <div class="podio__item podio__item--1" data-podium-position="1">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+                <span class="podio__pontos"></span>
+            </div>
+            <div class="podio__item podio__item--3" data-podium-position="3">
+                <span class="avatar" aria-hidden="true"></span>
+                <span class="podio__nome">Player</span>
+                <span class="podio__pontos"></span>
+            </div>
+        </section>
+
+        <section class="lista" aria-label="Classificação completa">
+            <ol class="lista__itens" id="ranking-list"></ol>
+            <p id="ranking-status" role="status" aria-live="polite">Carregando ranking...</p>
+        </section>
+
+        <a href="index.html" class="botao">pular</a>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Grimório Dev. Todos os direitos reservados.</p>
+    </footer>
+
+    <script type="module">
+        import { supabase } from "./backend/supabaseClient.js";
+
+        const rankingList = document.querySelector("#ranking-list");
+        const rankingStatus = document.querySelector("#ranking-status");
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) return "";
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+        }
+
+        async function loadRanking() {
+            if (!supabase) {
+                rankingStatus.textContent = "Não foi possível carregar o ranking.";
+                return;
+            }
+
+            const { data, error } = await supabase.rpc("get_quiz_ranking", { p_limit: 50 });
+            if (error) {
+                console.error("Erro ao carregar ranking:", error);
+                rankingStatus.textContent = "Não foi possível carregar o ranking.";
+                return;
+            }
+
+            if (!data?.length) {
+                rankingStatus.textContent = "Nenhum resultado cadastrado ainda.";
+                return;
+            }
+
+            rankingStatus.textContent = "";
+            rankingList.replaceChildren();
+
+            data.forEach((entry) => {
+                const position = Number(entry.position);
+
+                if (position <= 3) {
+                    const podium = document.querySelector(`[data-podium-position="${position}"]`);
+                    if (podium) {
+                        const podiumAvatar = podium.querySelector(".avatar");
+                        setAvatar(podiumAvatar, entry);
+                        let name = podium.querySelector(".podio__nome");
+                        if (entry.user_id && name.tagName !== "BUTTON") {
+                            const trigger = document.createElement("button");
+                            trigger.className = "podio__nome";
+                            trigger.type = "button";
+                            name.replaceWith(trigger);
+                            name = trigger;
+                        }
+                        name.textContent = entry.player_name;
+                        podium.querySelector(".podio__pontos").textContent = `${entry.points} pts`;
+                        if (entry.user_id) addProfilePopover(name, entry);
+                    }
+                }
+
+                const item = document.createElement("li");
+                const row = document.createElement("div");
+                const positionLabel = document.createElement("span");
+                const avatar = document.createElement("span");
+                const name = document.createElement(entry.user_id ? "button" : "span");
+                const points = document.createElement("span");
+                const time = document.createElement("span");
+
+                row.className = "jogador";
+                positionLabel.className = "jogador__pos";
+                positionLabel.textContent = String(position);
+                avatar.className = "jogador__foto";
+                avatar.setAttribute("aria-hidden", "true");
+                setAvatar(avatar, entry);
+                name.className = "jogador__nome";
+                if (entry.user_id) name.type = "button";
+                name.textContent = entry.player_name;
+                points.className = "jogador__pontos";
+                points.textContent = `${entry.points} pts`;
+                time.className = "jogador__tempo";
+                time.textContent = `${entry.score}/${entry.total_questions} · ${formatTime(entry.duration_seconds)}`;
+
+                row.append(positionLabel, avatar, name, points, time);
+                if (entry.user_id) addProfilePopover(name, entry);
+                item.append(row);
+                rankingList.append(item);
+            });
+        }
+
+        function setAvatar(element, entry) {
+            const name = String(entry.player_name || "U");
+            element.replaceChildren();
+            if (typeof entry.avatar_url === "string" && /^https?:\/\//i.test(entry.avatar_url)) {
+                const image = document.createElement("img");
+                image.src = entry.avatar_url;
+                image.alt = "";
+                element.append(image);
+            } else {
+                element.textContent = name.slice(0, 1).toUpperCase();
+            }
+        }
+
+        function addProfilePopover(trigger, entry) {
+            trigger.classList.add("ranking-profile-trigger");
+            trigger.setAttribute("aria-haspopup", "dialog");
+            trigger.setAttribute("aria-expanded", "false");
+
+            const wrapper = document.createElement("span");
+            wrapper.className = `ranking-profile-hover ${trigger.className}`;
+            trigger.className = "ranking-profile-trigger";
+            trigger.parentNode.insertBefore(wrapper, trigger);
+            wrapper.append(trigger);
+
+            const popover = document.createElement("span");
+            popover.className = "ranking-profile-popover";
+            popover.setAttribute("role", "dialog");
+            popover.setAttribute("aria-modal", "false");
+            popover.setAttribute("aria-label", `Perfil de ${entry.player_name}`);
+            popover.hidden = true;
+
+            const heading = document.createElement("strong");
+            heading.textContent = entry.player_name;
+            popover.append(heading);
+            if (entry.study_work) {
+                const studyWork = document.createElement("span");
+                studyWork.textContent = entry.study_work;
+                popover.append(studyWork);
+            }
+
+            const stack = Array.isArray(entry.tech_stack) ? entry.tech_stack : [];
+            if (stack.length) {
+                const tags = document.createElement("span");
+                tags.className = "ranking-profile-tags";
+                stack.forEach((technology) => {
+                    const tag = document.createElement("span");
+                    tag.textContent = technology;
+                    tags.append(tag);
+                });
+                popover.append(tags);
+            }
+            if (!entry.study_work && !stack.length) {
+                const empty = document.createElement("span");
+                empty.textContent = "Este usuário ainda não preencheu as informações do perfil.";
+                popover.append(empty);
+            }
+            wrapper.append(popover);
+
+            function setOpen(isOpen) {
+                popover.hidden = !isOpen;
+                trigger.setAttribute("aria-expanded", String(isOpen));
+            }
+
+            wrapper.addEventListener("pointerenter", (event) => {
+                if (event.pointerType !== "touch") setOpen(true);
+            });
+            wrapper.addEventListener("pointerleave", (event) => {
+                if (event.pointerType !== "touch") setOpen(false);
+            });
+            wrapper.addEventListener("focusin", () => {
+                if (!window.matchMedia("(hover: none)").matches) setOpen(true);
+            });
+            wrapper.addEventListener("focusout", (event) => {
+                if (!wrapper.contains(event.relatedTarget)) setOpen(false);
+            });
+            trigger.addEventListener("click", () => {
+                if (window.matchMedia("(hover: none)").matches) {
+                    setOpen(popover.hidden);
+                }
+            });
+            wrapper.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    setOpen(false);
+                    trigger.focus();
+                }
+            });
+        }
+
+        document.addEventListener("click", (event) => {
+            if (event.target.closest(".ranking-profile-hover")) return;
+            document.querySelectorAll(".ranking-profile-popover:not([hidden])").forEach((popover) => {
+                popover.hidden = true;
+                popover.parentElement.querySelector("[aria-haspopup='dialog']")
+                    ?.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        await loadRanking();
+    </script>
+</body>
+</html>

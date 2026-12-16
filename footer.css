@@ -1,0 +1,54 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+}
+
+body > main {
+    flex: 1;
+}
+
+body > footer {
+    margin-top: auto;
+}
+
+/* Rodapé */
+footer {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    text-align: center;
+
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    border: 1px solid #332a3c;
+    background: #17171f;
+    color: #dedbea;
+}
+
+footer ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+footer svg {
+     color: #dedbea;
+}
+
+footer a {
+     color: #dedbea;
+}
+
+img {
+    max-width: 100%;
+}
