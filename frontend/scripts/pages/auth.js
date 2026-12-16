@@ -1,4 +1,4 @@
-import { supabase, supabaseConfigError } from "./supabaseClient.js";
+import { supabase, supabaseConfigError } from "../shared/supabaseClient.js";
 
 const authForm = document.querySelector("#auth-form");
 const usernameInput = document.querySelector("#username");

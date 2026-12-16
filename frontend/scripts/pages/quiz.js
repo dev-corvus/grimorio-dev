@@ -237,12 +237,12 @@ function handleAnswer() {
     els.pontos.textContent = `${state.score} pts`;
     state.selectedButton.classList.add("bt-alt--correta");
     els.feedbackText.textContent = `Correto! ${q.explanation}`;
-    els.feedbackMascot.src = "assets/images/deninho-thumbs-up.png";
+    els.feedbackMascot.src = "../assets/images/deninho-thumbs-up.png";
     els.feedbackMascot.alt = "Deninho comemorando o acerto";
   } else {
     state.selectedButton.classList.add("bt-alt--errada");
     els.feedbackText.textContent = `Incorreto (resposta certa: ${q.correct_answer}). ${q.explanation}`;
-    els.feedbackMascot.src = "assets/images/deninho-thumbs-down.png";
+    els.feedbackMascot.src = "../assets/images/deninho-thumbs-down.png";
     els.feedbackMascot.alt = "Deninho indicando uma resposta incorreta";
   }
 

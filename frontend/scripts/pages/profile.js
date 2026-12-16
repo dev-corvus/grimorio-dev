@@ -1,8 +1,8 @@
-import { supabase } from "./backend/supabaseClient.js";
+import { supabase } from "../shared/supabaseClient.js";
 import {
     applyProfileHeader,
     getCachedProfileHeader,
-} from "./backend/profile-header.js";
+} from "../shared/profile-header.js";
 
 const accountTrigger = document.querySelector("#account-trigger");
 const accountMenu = document.querySelector("#account-menu");

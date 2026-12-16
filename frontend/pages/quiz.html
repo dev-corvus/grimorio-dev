@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz | Grimório Dev</title>
-    <link rel="icon" href="assets/images/deninho-favicon.svg">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css?v=4">
-    <link rel="stylesheet" href="quiz.css">
+    <link rel="icon" href="../assets/images/deninho-favicon.svg">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/nav.css?v=4">
+    <link rel="stylesheet" href="../styles/quiz.css">
     <script type="module">
-        import { requireAuthenticatedUser } from "./backend/require-auth.js";
+        import { requireAuthenticatedUser } from "../scripts/shared/require-auth.js";
 
         if (await requireAuthenticatedUser()) {
-            await import("./script.js");
+            await import("../scripts/shared/script.js");
         }
     </script>
-    <script type="module" src="./quiz.js"></script>
+    <script type="module" src="../scripts/pages/quiz.js"></script>
 </head>
 <body class="has-site-header auth-pending">
     <header class="site-header quiz-header">
@@ -23,7 +23,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
         <a class="brand" href="index.html" aria-label="Grimório Dev - início">
-            <img src="assets/images/logo-circle-grimorio-dev.svg" alt="">
+            <img src="../assets/images/logo-circle-grimorio-dev.svg" alt="">
             <span>Grimório Dev</span>
         </a>
         <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
@@ -60,7 +60,7 @@
         </div>
     </header>
     <p class="account-feedback" id="account-message" role="status" aria-live="polite"></p>
-    <script type="module" src="./nav.js"></script>
+    <script type="module" src="../scripts/shared/nav.js"></script>
 
     <div class="quiz-status" aria-live="polite" hidden>
         <span id="quiz-progresso">Questão 1/4</span>
@@ -128,7 +128,7 @@
                     aria-label="Mostrar dica do Deninho"
                     aria-controls="quiz-dica"
                 >
-                    <img src="assets/images/deninho-dica.png" alt="">
+                    <img src="../assets/images/deninho-dica.png" alt="">
                 </button>
                 <p id="quiz-dica" class="quiz-hint-message" role="status" aria-live="polite">
                     Toque no Deninho para ver uma dica.

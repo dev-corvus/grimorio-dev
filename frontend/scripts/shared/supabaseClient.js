@@ -24,7 +24,7 @@ const isSecretKey =
   getJwtRole(supabaseAnonKey) === "service_role";
 
 export const supabaseConfigError = isPlaceholder
-  ? "Supabase is not configured. Set a publishable or anon key in backend/supabaseClient.js."
+  ? "Supabase is not configured. Set a publishable or anon key in frontend/scripts/shared/supabaseClient.js."
   : isSecretKey
     ? "A Supabase secret/service-role key cannot be used in the browser. Use a publishable or anon key."
     : null;

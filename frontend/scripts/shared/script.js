@@ -1,4 +1,4 @@
-import { initializeProfileHeader } from "./backend/profile-header.js";
+import { initializeProfileHeader } from "./profile-header.js";
 
 const dashboardView = document.querySelector(".dashboard-view");
 const accountTrigger = document.querySelector("#account-trigger");
