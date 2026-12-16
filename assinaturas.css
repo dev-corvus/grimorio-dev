@@ -1,0 +1,271 @@
+:root {
+  --shadow-grey: #121418;
+  --midnight-violet: #402b47;
+  --deep-lilac: #8350c4;
+  --dusty-denim: #7392b5;
+  --pale-sky: #c9e0eb;
+  --card-bg: #1a1d24;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--shadow-grey);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: rgba(18, 20, 24, 0.9);
+}
+
+.nav-logo i {
+  color: var(--deep-lilac);
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--pale-sky);
+}
+
+/* Banner Hero Space */
+.hero {
+  background: radial-gradient(
+    circle at center,
+    #2e1e3b 0%,
+    #161224 60%,
+    #0d0b14 100%
+  );
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(131, 80, 196, 0.2);
+}
+
+.hero-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.img{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 3.5rem;
+  color: var(--deep-lilac);
+  filter: drop-shadow(0 0 10px rgba(131, 80, 196, 0.6));
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--pale-sky);
+  letter-spacing: 1px;
+}
+
+/* Layout Principal */
+.main-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  flex: 1;
+}
+
+.info-section {
+  margin-bottom: 40px;
+}
+
+.info-section h2 {
+  font-size: 1.8rem;
+  color: var(--pale-sky);
+  margin-bottom: 14px;
+}
+
+.info-section p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.info-section strong {
+  color: var(--pale-sky);
+}
+
+/* Planos */
+.pricing-section h2 {
+  font-size: 1.8rem;
+  color: var(--pale-sky);
+  margin-bottom: 24px;
+}
+
+.pricing-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px 24px;
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(115, 146, 181, 0.15);
+  position: relative;
+}
+
+.card.featured {
+  border: 2px solid var(--deep-lilac);
+  box-shadow: 0 0 24px rgba(131, 80, 196, 0.25);
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background-color: var(--deep-lilac);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.card-header h3 {
+  font-size: 1.4rem;
+  color: var(--pale-sky);
+  margin-bottom: 8px;
+}
+
+.card-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  min-height: 40px;
+}
+
+.price {
+  margin: 24px 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.price .amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.price .period {
+  color: var(--dusty-denim);
+  margin-left: 6px;
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.features li {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.features li i {
+  color: var(--deep-lilac);
+  margin-right: 10px;
+  font-size: 0.85rem;
+}
+
+/* Botões */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 24px;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--deep-lilac);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #7242af;
+}
+
+.btn-secondary {
+  background-color: var(--midnight-violet);
+  color: var(--pale-sky);
+  border: 1px solid var(--deep-lilac);
+}
+
+.btn-secondary:hover {
+  background-color: #52375b;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+  .pricing-cards {
+    flex-direction: column;
+  }
+}

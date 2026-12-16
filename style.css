@@ -2,12 +2,12 @@
    O cabeçalho e a navegação compartilhados ficam no nav.css. */
 
 :root {
-    --pale-sky: #C9E0EB;
-    --dusty-denim: #7392B5;
-    --deep-lilac: #8350C4;
-    --midnight-violet: #402B47;
-    --shadow-grey: #262423;
-    --bg-dark: #0e0c14;
+  --pale-sky: #c9e0eb;
+  --dusty-denim: #7392b5;
+  --deep-lilac: #8350c4;
+  --midnight-violet: #402b47;
+  --shadow-grey: #262423;
+  --bg-dark: #0e0c14;
 }
 
 /* ---------- base ---------- */
