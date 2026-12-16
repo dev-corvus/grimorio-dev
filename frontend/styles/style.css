@@ -168,6 +168,24 @@ section {
     color: var(--deep-lilac);
 }
 
+.team-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto 24px;
+}
+
+.team-gallery img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border: 1px solid var(--deep-lilac);
+    border-radius: 16px;
+    box-shadow: 0 0 10px rgba(131, 80, 196, 0.15);
+}
+
 .our-story p:last-child,
 .platform-pillars p:last-child,
 .our-mission p:last-child,
@@ -285,6 +303,53 @@ section {
 
 .study-button:active {
     transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        min-height: calc(100svh - 80px);
+        padding: clamp(36px, 8vh, 64px) 20px;
+    }
+
+    .team-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(1rem, 4vw, 1.25rem);
+    }
+
+    .our-story,
+    .platform-pillars,
+    .our-mission,
+    .study {
+        padding: 24px clamp(16px, 5vw, 24px);
+    }
+
+    .about-mascot {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        margin: 20px clamp(16px, 5vw, 24px);
+        padding: clamp(20px, 6vw, 32px);
+        text-align: center;
+    }
+
+    .about-mascot img {
+        width: clamp(112px, 35vw, 150px);
+    }
+
+    .about-mascot h2 {
+        text-align: center;
+        font-size: clamp(1.125rem, 5vw, 1.3rem);
+    }
+
+    .study-button {
+        max-width: 100%;
+        padding-inline: 20px;
+        line-height: 1.4;
+    }
 }
 
 img,
